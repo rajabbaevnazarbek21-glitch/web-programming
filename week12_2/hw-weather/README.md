@@ -6,14 +6,17 @@ Live weather from the free **Open-Meteo API** (no API key), turned into advice o
 and whether it is a good time for a walk.
 
 ## Files
+Source code is in `src/`. The page loads `dist/`, which is the same code with JSX converted to
+`React.createElement` (like a Vite build), so it starts fast and also works inside the homework page frame.
+
 | File | Job |
 |---|---|
-| `index.html` | Page shell; loads React 18 + Babel in the browser and the files below in order |
-| `weatherCodes.js` | Maps WMO weather codes to text + emoji |
-| `api.js` | All requests: `/v1/forecast` (current weather) and geocoding search; timeout, error kinds |
-| `LocationSearch.jsx` | One smart box: city name (up to 5 matches) or `lat, lon` with range checks; quick picks; "Use my location" |
-| `WeatherDisplay.jsx` | Weather card, loading view and error view |
-| `WeatherDashboard.jsx` | Parent: stores the place in state; `useEffect` on latitude/longitude with loading + AbortController cleanup |
+| `index.html` | Page shell; loads React 18 and the `dist/` scripts in order |
+| `src/weatherCodes.js` | Maps WMO weather codes to text + emoji |
+| `src/api.js` | All requests: `/v1/forecast` (current weather) and geocoding search; timeout, error kinds |
+| `src/LocationSearch.jsx` | One smart box: city name (up to 5 matches) or `lat, lon` with range checks; quick picks; "Use my location" |
+| `src/WeatherDisplay.jsx` | Weather card, loading view and error view |
+| `src/WeatherDashboard.jsx` | Parent: stores the place in state; `useEffect` on latitude/longitude with loading + AbortController cleanup |
 
 ## Checklist
 - Current temperature, wind speed, description from the WMO code, plus feels-like, humidity, wind direction

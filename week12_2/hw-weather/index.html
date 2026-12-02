@@ -6,7 +6,6 @@
 <title>Week 12_2 | Homework · Weather Wardrobe | Rajabbaev Nazarbek</title>
 <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
@@ -92,23 +91,24 @@ button.match:hover{background:var(--line)}
 <div id="root"></div>
 </div>
 <footer>&copy; 2026 Nazarbek · Gachon University</footer>
-<!-- files: weatherCodes.js (WMO codes) · api.js (requests) · LocationSearch.jsx · WeatherDisplay.jsx · WeatherDashboard.jsx (parent) -->
-<script src="weatherCodes.js"></script>
-<script src="api.js"></script>
-<script type="text/babel" data-presets="react" src="LocationSearch.jsx"></script>
-<script type="text/babel" data-presets="react" src="WeatherDisplay.jsx"></script>
-<script type="text/babel" data-presets="react" src="WeatherDashboard.jsx"></script>
-<script type="text/babel" data-presets="react">
-ReactDOM.createRoot(document.getElementById("root")).render(<WeatherDashboard />);
-</script>
+<!-- Source code lives in src/ (JSX). dist/ holds the same code converted to plain JavaScript,
+     so the page needs no in-browser compiler and also works inside the homework page frame. -->
 <script>
-// safety net: if the React files could not load, say so instead of showing an empty page
-setTimeout(function () {
+// if anything fails, show the reason on the page instead of a blank area
+window.addEventListener("error", function (e) {
   var root = document.getElementById("root");
   if (root && !root.hasChildNodes()) {
-    root.innerHTML = '<p class="msg err">The app did not start. Refresh the page or open it in its own tab.</p>';
+    root.innerHTML = '<p class="msg err">The app could not start: ' + String(e.message).replace(/</g, "&lt;") + '</p>';
   }
-}, 10000);
+});
+</script>
+<script src="dist/weatherCodes.js"></script>
+<script src="dist/api.js"></script>
+<script src="dist/LocationSearch.js"></script>
+<script src="dist/WeatherDisplay.js"></script>
+<script src="dist/WeatherDashboard.js"></script>
+<script>
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(WeatherDashboard));
 </script>
 </body>
 </html>
