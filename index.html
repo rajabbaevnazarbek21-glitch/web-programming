@@ -167,6 +167,13 @@ week12_1:{t:'Week 12 - React State & Shopping Cart',d:'5 exercises',ex:[
 ['E2 - Quick To-Do List','<iframe src="week12_1/e2-task-list.html" style="width:100%;height:440px;border:0"></iframe>'],
 ['E3 - Two-Player Scoreboard','<iframe src="week12_1/e3-score-board.html" style="width:100%;height:440px;border:0"></iframe>']
 ]},
+week12_2:{t:'Week 12 - Part 2 - useEffect & Weather API',d:'5 exercises',ex:[
+['Homework - Weather Wardrobe (Open-Meteo)','<p style="font-family:system-ui,sans-serif;margin:0 0 8px"><a href="week12_2/hw-weather/index.html" target="_blank" rel="noopener">Open full page ↗</a> (best for “Use my location”)</p><iframe src="week12_2/hw-weather/index.html" allow="geolocation *" style="width:100%;height:1250px;border:0"></iframe>'],
+['Challenge - GitHub Profile Finder','<iframe src="week12_2/code-challenge-github-lookup.html" style="width:100%;height:560px;border:0"></iframe>'],
+['E1 - Tab Title Writer','<iframe src="week12_2/e1-page-title-sync.html" style="width:100%;height:470px;border:0"></iframe>'],
+['E2 - User Profile Loader','<iframe src="week12_2/e2-fetch-user.html" style="width:100%;height:360px;border:0"></iframe>'],
+['E3 - Study Stopwatch','<iframe src="week12_2/e3-stopwatch.html" style="width:100%;height:400px;border:0"></iframe>']
+]},
  
 };
 const app=document.getElementById('app');
@@ -176,8 +183,8 @@ function render(){
  if(!w){
   app.innerHTML='<h2 style="color:var(--p);margin-bottom:6px">Homework</h2><p style="margin-bottom:16px">Hi, I am Nazarbek. Choose a week:</p><div class="grid">'+Object.keys(weeks).map(x=>'<a class="tile" href="#'+x+'"><b>'+x+'</b>'+weeks[x].t+'<br><small>'+weeks[x].d+'</small></a>').join('')+'</div>';
  }else{
-  app.innerHTML='<a class="back" href="#">← Home</a><h2 style="color:var(--p);margin-bottom:14px">'+w.t+'</h2>'+w.ex.map((e,i)=>'<div class="ex"><h3>'+e[0]+'</h3><iframe sandbox="allow-scripts allow-forms" title="'+e[0]+'"></iframe><details><summary>Show code</summary><pre>'+esc(W(e[1]))+'</pre></details></div>').join('');
-  app.querySelectorAll('iframe').forEach((f,i)=>f.srcdoc=W(w.ex[i][1]));
+  app.innerHTML='<a class="back" href="#">← Home</a><h2 style="color:var(--p);margin-bottom:14px">'+w.t+'</h2>'+w.ex.map((e,i)=>'<div class="ex"><h3>'+e[0]+'</h3><iframe sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" allow="geolocation *" title="'+e[0]+'"></iframe><details><summary>Show code</summary><pre>'+esc(W(e[1]))+'</pre></details></div>').join('');
+  app.querySelectorAll('iframe').forEach((f,i)=>{const h=(w.ex[i][1].match(/height:(\d+)px/)||[])[1];if(h)f.style.height=(+h+(w.ex[i][1].includes('<a ')?70:24))+'px';f.srcdoc=W(w.ex[i][1]);});
  }
  scrollTo(0,0);
 }
