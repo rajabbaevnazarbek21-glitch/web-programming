@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13_1 | E2 · Postcard Contact Form | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:760px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+.postcard{display:grid;grid-template-columns:1.25fr 1fr;border:2px solid var(--a);border-radius:16px;overflow:hidden;background:var(--card)}
+@media(max-width:620px){.postcard{grid-template-columns:1fr}.side{border-left:0!important;border-top:2px dashed var(--line)}}
+.write{padding:18px}
+.write textarea{min-height:190px;background:repeating-linear-gradient(var(--card),var(--card) 31px,var(--line) 32px);line-height:32px;border-style:dashed}
+.side{padding:18px;border-left:2px dashed var(--line);position:relative}
+.stamp{position:absolute;top:14px;right:14px;width:64px;height:76px;border:3px dotted var(--a);border-radius:6px;display:grid;place-items:center;font-size:1.8rem;background:var(--soft)}
+.side .field{margin-top:22px}
+.side .field:first-of-type{margin-top:92px}
+.side input{border:0;border-bottom:2px solid var(--line);border-radius:0;background:transparent;padding-left:2px}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.label-row label{margin:0}
+.send{margin-top:14px;text-align:right}
+.thanks{margin-bottom:14px}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 13_1</span></div>
+<div class="wrap">
+<h1>E2 · Postcard Contact Form</h1>
+<p class="lead">Name, email and message are checked when I press Send. Each problem appears beside its field; after a good send I get a thank-you and the postcard is cleared.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const EMPTY = { name: "", email: "", message: "" };
+
+function validate(v) {
+  const errors = {};
+  if (v.name.trim().length < 2) errors.name = "At least 2 letters";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) errors.email = "Like name@mail.com";
+  if (v.message.trim().length < 10) errors.message = "10 characters or more";
+  return errors;
+}
+
+function Field({ id, label, error, children }) {
+  return (
+    <div className="field">
+      <div className="label-row">
+        <label htmlFor={id}>{label}</label>
+        {error && <span className="field-error" id={id + "-error"}>⚠ {error}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function App() {
+  const [values, setValues] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+  const [sentBy, setSentBy] = useState("");
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setValues(prev => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors(prev => ({ ...prev, [name]: "" })); // hide the error while fixing it
+    if (sentBy) setSentBy("");
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+    setSentBy(values.name.trim());
+    setValues(EMPTY); // reset the form
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate>
+      {sentBy && <p className="msg ok thanks" role="status">📮 Thanks, {sentBy}! Your postcard is on its way. I will reply soon.</p>}
+      <div className="postcard">
+        <div className="write">
+          <Field id="message" label="Message" error={errors.message}>
+            <textarea id="message" name="message" value={values.message} onChange={handleChange}
+              aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined}
+              placeholder="Hi Nazarbek, ..." />
+          </Field>
+        </div>
+        <div className="side">
+          <div className="stamp" aria-hidden="true">✉️</div>
+          <Field id="name" label="From" error={errors.name}>
+            <input id="name" name="name" value={values.name} onChange={handleChange}
+              aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} placeholder="Your name" />
+          </Field>
+          <Field id="email" label="Reply to" error={errors.email}>
+            <input id="email" name="email" type="email" value={values.email} onChange={handleChange}
+              aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} placeholder="you@mail.com" />
+          </Field>
+          <div className="send"><button type="submit">Send postcard ➜</button></div>
+        </div>
+      </div>
+    </form>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

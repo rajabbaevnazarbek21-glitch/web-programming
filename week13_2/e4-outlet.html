@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13_2 | E4 · What &lt;Outlet /&gt; Does | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@remix-run/router@1.16.0/dist/router.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-router/6.23.0/react-router.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-router-dom/6.23.0/react-router-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:640px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+.address{display:flex;gap:6px;align-items:center;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:6px;margin-bottom:14px}
+.address button{margin:0;padding:6px 12px}
+.address .host{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.address input{flex:1;border:0;background:var(--card);font-family:ui-monospace,monospace;padding:6px 10px}
+.address .path{flex:1;font-family:ui-monospace,monospace;background:var(--card);border-radius:8px;padding:6px 10px}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto;font-size:.85rem}
+
+.switch{display:flex;gap:10px;align-items:center;color:var(--text);margin-bottom:12px;font-weight:600}
+.frame{border:2px solid var(--p);border-radius:16px;overflow:hidden}
+.mini-head{background:var(--p);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.mini-head nav{display:flex;gap:6px}
+.mini-head a{color:#fff;text-decoration:none;padding:4px 12px;border-radius:999px;font-weight:600}
+.mini-head a.active{background:#fff;color:var(--p)}
+.mini-main{padding:16px;min-height:150px}
+.outlet{position:relative;border:3px dashed #f59e0b;border-radius:12px;padding:22px 14px 14px}
+.outlet-tag{position:absolute;top:-12px;left:12px;background:#f59e0b;color:#fff;font-family:ui-monospace,monospace;font-size:.8rem;padding:2px 8px;border-radius:6px}
+.no-outlet{border:3px dashed #dc2626;border-radius:12px;padding:14px;color:#991b1b;background:#fef2f2}
+.mini-foot{border-top:2px dashed var(--line);padding:8px 14px;font-size:.8rem;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 13_2</span></div>
+<div class="wrap">
+<h1>E4 · What &lt;Outlet /&gt; Does</h1>
+<p class="lead">The Layout route draws the header and footer. <code>&lt;Outlet /&gt;</code> is the hole where the matching child route appears (outlined below). Switch it off and the children have nowhere to render.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState } = React;
+const { MemoryRouter, Routes, Route, NavLink, Outlet, useLocation } = ReactRouterDOM;
+function Layout({ withOutlet }) {
+  const { pathname } = useLocation();
+  return (
+    <div className="frame">
+      <header className="mini-head">
+        <b>📚 StudyApp</b>
+        <nav>
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/notes">Notes</NavLink>
+          <NavLink to="/settings">Settings</NavLink>
+        </nav>
+      </header>
+      <main className="mini-main">
+        {withOutlet ? (
+          <div className="outlet">
+            <span className="outlet-tag">&lt;Outlet /&gt;</span>
+            <Outlet />
+          </div>
+        ) : (
+          <div className="no-outlet">
+            ⚠️ This Layout has no <code>&lt;Outlet /&gt;</code>. The URL is <code>{pathname}</code> and its child route matched,
+            but React Router has nowhere to put it, so the page content is missing.
+          </div>
+        )}
+      </main>
+      <footer className="mini-foot">Layout footer: stays the same on every page</footer>
+    </div>
+  );
+}
+
+const HomePage = () => <><h2>🏠 Home</h2><p>This text comes from the <b>index</b> child route.</p></>;
+const NotesPage = () => <><h2>📝 Notes</h2><ul><li>Outlet = placeholder for children</li><li>Layout stays mounted</li></ul></>;
+const SettingsPage = () => <><h2>⚙️ Settings</h2><p>Child route <code>settings</code> rendered inside the Layout.</p></>;
+
+function CurrentPath() {
+  const { pathname } = useLocation();
+  return <div className="address"><span className="host">study.app</span><span className="path">{pathname}</span></div>;
+}
+
+function App() {
+  const [withOutlet, setWithOutlet] = useState(true);
+  return (
+    <MemoryRouter initialEntries={["/notes"]}>
+      <label className="switch">
+        <input type="checkbox" checked={withOutlet} onChange={e => setWithOutlet(e.target.checked)} />
+        Layout includes <code>&lt;Outlet /&gt;</code>
+      </label>
+      <CurrentPath />
+      <Routes>
+        <Route path="/" element={<Layout withOutlet={withOutlet} />}>
+          <Route index element={<HomePage />} />
+          <Route path="notes" element={<NotesPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+        </Route>
+      </Routes>
+    </MemoryRouter>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13_2 · Challenge | Challenge · Silk Road Code School Catalog | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@remix-run/router@1.16.0/dist/router.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-router/6.23.0/react-router.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-router-dom/6.23.0/react-router-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:860px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+.site{border:2px solid var(--a);border-radius:18px;overflow:hidden}
+.site-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--soft);border-bottom:2px solid var(--line)}
+.brand{font-weight:800;color:var(--p);text-decoration:none}
+.site-head nav{display:flex;gap:6px}
+.site-head nav a{padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--p);font-weight:600}
+.site-head nav a.active{background:var(--p);color:#fff}
+.where{font-family:ui-monospace,monospace;font-size:.8rem;color:var(--muted);padding:6px 16px;border-bottom:1px dashed var(--line)}
+.site-main{padding:18px}
+.hero{text-align:center;padding:16px 0}
+.hero h2{font-size:1.6rem;color:var(--p)}
+.hero .links{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.hero .links a{padding:9px 18px;border-radius:999px;background:var(--a);color:#fff;text-decoration:none;font-weight:700}
+.hero .links a.ghost{background:transparent;color:var(--p);border:2px solid var(--a)}
+.course-list{list-style:none;display:grid;gap:10px}
+.course-list li{display:block;padding:0;border:0;background:none}
+.course-list a{display:grid;grid-template-columns:90px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:2px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text)}
+.course-list a:hover{border-color:var(--a)}
+.code{font-family:ui-monospace,monospace;font-weight:700;color:var(--p)}
+.who{color:var(--muted);font-size:.9rem}
+.level{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--p)}
+.detail h2{color:var(--p)}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.facts span{background:var(--soft);border-radius:10px;padding:6px 12px;font-size:.9rem}
+.detail ol{margin:8px 0 0 20px}
+.lost{text-align:center;padding:20px}
+.lost .big{font-size:3.4rem;font-weight:800;color:var(--p)}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 13_2 · Challenge</span></div>
+<div class="wrap">
+<h1>Challenge · Silk Road Code School Catalog</h1>
+<p class="lead">One React app with five routes: home, course list, course detail (<code>/courses/:id</code> read with <code>useParams()</code>), about, and a 404 page. The NavLink bar highlights the current page.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState } = React;
+const { HashRouter, Routes, Route, Link, NavLink, Outlet, useParams, useLocation } = ReactRouterDOM;
+const COURSES = [
+  { id: "web-101", code: "WEB 101", title: "HTML & CSS Foundations", instructor: "Malika Yusupova", weeks: 6, level: "Beginner",
+    summary: "Build accessible, responsive pages from a blank file.", topics: ["Semantic HTML", "Flexbox & Grid", "Responsive design", "Accessibility basics"] },
+  { id: "js-201", code: "JS 201", title: "JavaScript in the Browser", instructor: "Daniel Park", weeks: 8, level: "Beginner",
+    summary: "Make pages interactive with the DOM, events and fetch.", topics: ["Variables & functions", "DOM & events", "Fetch & JSON", "Async/await"] },
+  { id: "react-301", code: "REACT 301", title: "React Components & Hooks", instructor: "Aziz Rahimov", weeks: 8, level: "Intermediate",
+    summary: "Think in components: props, state, effects and forms.", topics: ["Props & state", "useEffect", "Controlled forms", "React Router"] },
+  { id: "db-210", code: "DB 210", title: "Databases & SQL", instructor: "Soyeon Kim", weeks: 7, level: "Intermediate",
+    summary: "Design tables and query them with confidence.", topics: ["ER diagrams", "SELECT & JOIN", "Normalization", "Indexes"] },
+  { id: "ml-320", code: "ML 320", title: "Intro to Machine Learning", instructor: "Javlon Tursunov", weeks: 10, level: "Advanced",
+    summary: "Train, test and explain your first models in Python.", topics: ["Regression", "Classification", "Model evaluation", "Overfitting"] },
+];
+
+function Shell() {
+  const { pathname } = useLocation();
+  return (
+    <div className="site">
+      <header className="site-head">
+        <Link className="brand" to="/">🐫 Silk Road Code School</Link>
+        <nav>
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/courses">Courses</NavLink>
+          <NavLink to="/about">About</NavLink>
+        </nav>
+      </header>
+      <div className="where">route: {pathname}</div>
+      <main className="site-main"><Outlet /></main>
+    </div>
+  );
+}
+
+function Home() {
+  return (
+    <section className="hero">
+      <h2>Learn to code, one caravan stop at a time</h2>
+      <p>{COURSES.length} short courses, from your first web page to machine learning.</p>
+      <div className="links">
+        <Link to="/courses">Browse courses</Link>
+        <Link className="ghost" to="/about">About the school</Link>
+        <Link className="ghost" to="/oops">A broken link (404)</Link>
+      </div>
+    </section>
+  );
+}
+
+function CourseList() {
+  return (
+    <>
+      <h2 style={{ color: "var(--p)", marginBottom: 10 }}>All courses</h2>
+      <ul className="course-list">
+        {COURSES.map(c => (
+          <li key={c.id}>
+            <Link to={"/courses/" + c.id}>
+              <span className="code">{c.code}</span>
+              <span><b>{c.title}</b><br /><span className="who">👩‍🏫 {c.instructor}</span></span>
+              <span className="level">{c.level}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function CourseDetail() {
+  const { id } = useParams(); // e.g. "react-301"
+  const course = COURSES.find(c => c.id === id);
+
+  if (!course) {
+    return (
+      <div className="lost">
+        <h2>Course "{id}" not found</h2>
+        <Link to="/courses">← Back to all courses</Link>
+      </div>
+    );
+  }
+
+  return (
+    <article className="detail">
+      <Link to="/courses">← All courses</Link>
+      <h2>{course.code} · {course.title}</h2>
+      <p>{course.summary}</p>
+      <div className="facts">
+        <span>👩‍🏫 {course.instructor}</span>
+        <span>🗓 {course.weeks} weeks</span>
+        <span>📈 {course.level}</span>
+      </div>
+      <h3>What you will learn</h3>
+      <ol>{course.topics.map(t => <li key={t} style={{ display: "list-item", border: 0, background: "none", padding: 0 }}>{t}</li>)}</ol>
+    </article>
+  );
+}
+
+function About() {
+  return (
+    <section>
+      <h2 style={{ color: "var(--p)" }}>About the school</h2>
+      <p>Silk Road Code School is a made-up school for this React Router challenge. Its courses and instructors are fictional.</p>
+      <p>Each course page is the same <code>CourseDetail</code> component: the <code>:id</code> in the URL decides which course it shows.</p>
+    </section>
+  );
+}
+
+function NotFound() {
+  const { pathname } = useLocation();
+  return (
+    <div className="lost">
+      <div className="big">404</div>
+      <p>No page lives at <code>{pathname}</code>.</p>
+      <Link to="/">🏠 Take me home</Link>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Shell />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/courses" element={<CourseList />} />
+          <Route path="/courses/:id" element={<CourseDetail />} />
+          <Route path="/about" element={<About />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

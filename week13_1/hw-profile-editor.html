@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13_1 · Homework | Homework · Student Profile Card Maker | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:1000px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+.maker{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+@media(max-width:760px){.maker{grid-template-columns:1fr}}
+.form-card{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+fieldset{border:0}
+fieldset legend{font-weight:600;color:var(--p);margin-bottom:6px}
+.years{display:flex;gap:8px;flex-wrap:wrap}
+.years label{display:flex;align-items:center;gap:6px;margin:0;padding:7px 14px;border:2px solid var(--line);border-radius:999px;color:var(--text);font-weight:600;cursor:pointer}
+.years label.on{border-color:var(--p);background:var(--soft)}
+.count{font-size:.8rem;color:var(--muted);text-align:right}
+.count.warn{color:#b45309;font-weight:700}
+.upload{display:flex;align-items:center;gap:12px}
+.upload .thumb{width:64px;height:64px;border-radius:12px;background:var(--soft);display:grid;place-items:center;overflow:hidden;flex:none;border:2px dashed var(--a)}
+.upload .thumb img{width:100%;height:100%;object-fit:cover}
+.tags-box{border:2px solid var(--line);border-radius:10px;padding:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border:1px solid var(--a);color:var(--p);border-radius:999px;padding:2px 4px 2px 10px;font-size:.85rem;font-weight:600}
+.tag button{background:none;color:var(--p);padding:0 6px;margin:0;font-size:1rem;line-height:1}
+.tag button:hover{background:var(--line);transform:none}
+.tags-box input{border:0;flex:1;min-width:150px;padding:6px}
+.err-line{min-height:1.1em}
+.idcard{border-radius:18px;overflow:hidden;border:2px solid var(--a);background:var(--card);box-shadow:0 10px 30px rgba(15,118,110,.15)}
+.idcard header{background:linear-gradient(120deg,var(--p),var(--a));color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.idcard header b{letter-spacing:.08em}
+.idcard-body{display:flex;gap:14px;padding:16px}
+.idcard .photo{width:96px;height:120px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:2rem;overflow:hidden;flex:none;border:2px solid var(--line)}
+.idcard .photo img{width:100%;height:100%;object-fit:cover}
+.idcard h3{color:var(--p);font-size:1.2rem}
+.mono{font-family:ui-monospace,monospace;letter-spacing:.06em}
+.idcard .bio{padding:0 16px 12px;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.idcard .tags{padding:0 16px 14px}
+.idcard footer{padding:9px 16px;border-top:2px dashed var(--line);font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.idcard.draft{opacity:.92}
+.idcard.issued footer{background:#dcfce7;color:#166534}
+.preview-title{color:var(--p);margin-bottom:10px}
+.issued-wrap{max-width:460px;margin:0 auto}
+.actions{display:flex;gap:8px;justify-content:center;margin-top:14px}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 13_1 · Homework</span></div>
+<div class="wrap">
+<h1>Homework · Student Profile Card Maker</h1>
+<p class="lead">Fill in the form and watch the draft card update. Every field is checked; a valid submit turns the draft into the final Profile Preview card. Stretch goal: skills as tags (Enter to add, × to remove).</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const MAJORS = ["Computer Engineering", "Software", "Artificial Intelligence", "Data Science", "Business Administration", "Visual Design"];
+const BIO_MAX = 200;
+const PHOTO_MAX_MB = 2;
+const MAX_SKILLS = 8;
+const EMPTY = { name: "", studentId: "", major: "", year: "", bio: "", photo: null, skills: [] };
+
+function ordinal(n) {
+  return n + (n === "1" ? "st" : n === "2" ? "nd" : n === "3" ? "rd" : "th");
+}
+
+// every field is validated here
+function validate(p) {
+  const e = {};
+  const name = p.name.trim();
+  if (name.length < 2) e.name = "Enter your full name (at least 2 characters).";
+  else if (/\d/.test(name)) e.name = "A name cannot contain numbers.";
+  if (!/^\d{9}$/.test(p.studentId)) e.studentId = "Student ID must be exactly 9 digits.";
+  if (!p.major) e.major = "Choose your major.";
+  if (!p.year) e.year = "Choose your year.";
+  if (p.bio.trim().length < 20) e.bio = "Write at least 20 characters about yourself.";
+  if (!p.photo) e.photo = "Upload a photo (JPG, PNG, WebP or GIF, max 2 MB).";
+  return e;
+}
+
+function SkillTags({ skills, onChange }) {
+  const [draft, setDraft] = useState("");
+  const [note, setNote] = useState("");
+
+  function add() {
+    const tag = draft.trim();
+    if (!tag) return;
+    if (skills.some(s => s.toLowerCase() === tag.toLowerCase())) { setNote('"' + tag + '" is already added.'); return; }
+    if (skills.length >= MAX_SKILLS) { setNote(MAX_SKILLS + " skills maximum."); return; }
+    onChange([...skills, tag]);
+    setDraft("");
+    setNote("");
+  }
+
+  function handleKey(e) {
+    if (e.key === "Enter") { e.preventDefault(); add(); }          // Enter adds (and does not submit the form)
+    if (e.key === "Backspace" && draft === "" && skills.length) onChange(skills.slice(0, -1));
+  }
+
+  return (
+    <div>
+      <div className="tags-box">
+        <div className="tags">
+          {skills.map(s => (
+            <span className="tag" key={s}>
+              {s}
+              <button type="button" aria-label={"Remove " + s} onClick={() => onChange(skills.filter(x => x !== s))}>×</button>
+            </span>
+          ))}
+          <input id="skills" value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={handleKey}
+            placeholder={skills.length ? "Add another…" : "Type a skill and press Enter"} />
+        </div>
+      </div>
+      {note && <p className="field-error">{note}</p>}
+    </div>
+  );
+}
+
+function ProfileCard({ profile, photoUrl, issued }) {
+  return (
+    <article className={"idcard " + (issued ? "issued" : "draft")}>
+      <header>
+        <b>STUDENT PROFILE</b>
+        <small>K0126002 · Web Programming</small>
+      </header>
+      <div className="idcard-body">
+        <div className="photo">
+          {photoUrl ? <img src={photoUrl} alt={"Photo of " + (profile.name || "the student")} /> : <span aria-hidden="true">📷</span>}
+        </div>
+        <div>
+          <h3>{profile.name.trim() || "Your Name"}</h3>
+          <p className="mono">ID {profile.studentId || "_________"}</p>
+          <p>{profile.major || "Major"}</p>
+          <p>{profile.year ? ordinal(profile.year) + " year" : "Year"}</p>
+        </div>
+      </div>
+      <p className="bio">{profile.bio.trim() || "Your bio will appear here."}</p>
+      {profile.skills.length > 0 && (
+        <div className="tags">{profile.skills.map(s => <span className="tag" key={s} style={{ paddingRight: 10 }}>{s}</span>)}</div>
+      )}
+      <footer>{issued ? "✔ PROFILE PREVIEW · SUBMITTED " + issued : "DRAFT · NOT SUBMITTED YET"}</footer>
+    </article>
+  );
+}
+
+function App() {
+  const [profile, setProfile] = useState(EMPTY);
+  const [touched, setTouched] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+  const [photoError, setPhotoError] = useState("");
+  const [photoUrl, setPhotoUrl] = useState("");
+  const [issuedAt, setIssuedAt] = useState("");
+
+  // make a preview URL for the chosen photo, and free it again in the cleanup
+  useEffect(() => {
+    if (!profile.photo) { setPhotoUrl(""); return; }
+    const url = URL.createObjectURL(profile.photo);
+    setPhotoUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [profile.photo]);
+
+  const errors = validate(profile);
+  const show = field => (submitted || touched[field]) ? errors[field] : "";
+
+  function update(name, value) {
+    setProfile(prev => ({ ...prev, [name]: value }));
+  }
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    if (name === "studentId") update(name, value.replace(/\D/g, "").slice(0, 9)); // digits only
+    else if (name === "bio") update(name, value.slice(0, BIO_MAX));
+    else update(name, value);
+  }
+
+  function handleBlur(e) {
+    setTouched(prev => ({ ...prev, [e.target.name]: true }));
+  }
+
+  function handlePhoto(e) {
+    const file = e.target.files[0];
+    setTouched(prev => ({ ...prev, photo: true }));
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { setPhotoError("That file is not an image."); e.target.value = ""; return; }
+    if (file.size > PHOTO_MAX_MB * 1024 * 1024) { setPhotoError("The photo is larger than 2 MB."); e.target.value = ""; return; }
+    setPhotoError("");
+    update("photo", file);
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setSubmitted(true);
+    if (Object.keys(errors).length > 0 || photoError) return;
+    setIssuedAt(new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }));
+  }
+
+  if (issuedAt) {
+    return (
+      <section className="issued-wrap" aria-live="polite">
+        <h2 className="preview-title">✅ Profile Preview</h2>
+        <ProfileCard profile={profile} photoUrl={photoUrl} issued={issuedAt} />
+        <div className="actions">
+          <button type="button" className="secondary" onClick={() => setIssuedAt("")}>✏️ Edit profile</button>
+        </div>
+      </section>
+    );
+  }
+
+  const bioLeft = BIO_MAX - profile.bio.length;
+
+  return (
+    <div className="maker">
+      <form className="form-card" onSubmit={handleSubmit} noValidate>
+        <div className="row2">
+          <div>
+            <label htmlFor="name">Full name</label>
+            <input id="name" name="name" value={profile.name} onChange={handleChange} onBlur={handleBlur}
+              aria-invalid={!!show("name")} placeholder="Rajabbaev Nazarbek" />
+            <p className="field-error err-line">{show("name")}</p>
+          </div>
+          <div>
+            <label htmlFor="studentId">Student ID</label>
+            <input id="studentId" name="studentId" inputMode="numeric" value={profile.studentId} onChange={handleChange}
+              onBlur={handleBlur} aria-invalid={!!show("studentId")} placeholder="9 digits" />
+            <p className="field-error err-line">{show("studentId")}</p>
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="major">Major</label>
+          <select id="major" name="major" value={profile.major} onChange={handleChange} onBlur={handleBlur} aria-invalid={!!show("major")}>
+            <option value="">Choose your major…</option>
+            {MAJORS.map(m => <option key={m} value={m}>{m}</option>)}
+          </select>
+          <p className="field-error err-line">{show("major")}</p>
+        </div>
+
+        <fieldset>
+          <legend>Year</legend>
+          <div className="years">
+            {["1", "2", "3", "4"].map(y => (
+              <label key={y} className={profile.year === y ? "on" : ""}>
+                <input type="radio" name="year" value={y} checked={profile.year === y} onChange={handleChange} onBlur={handleBlur} />
+                {ordinal(y)}
+              </label>
+            ))}
+          </div>
+          <p className="field-error err-line">{show("year")}</p>
+        </fieldset>
+
+        <div>
+          <label htmlFor="bio">Bio</label>
+          <textarea id="bio" name="bio" rows={4} value={profile.bio} onChange={handleChange} onBlur={handleBlur}
+            aria-invalid={!!show("bio")} placeholder="Tell people what you study and what you like to build." />
+          <div className={"count" + (bioLeft <= 20 ? " warn" : "")} aria-live="polite">{profile.bio.length} / {BIO_MAX}</div>
+          <p className="field-error err-line">{show("bio")}</p>
+        </div>
+
+        <div>
+          <label htmlFor="photo">Photo</label>
+          <div className="upload">
+            <div className="thumb">{photoUrl ? <img src={photoUrl} alt="Selected photo preview" /> : <span aria-hidden="true">📷</span>}</div>
+            <input id="photo" name="photo" type="file" accept="image/*" onChange={handlePhoto} />
+          </div>
+          <p className="field-error err-line">{photoError || show("photo")}</p>
+        </div>
+
+        <div>
+          <label htmlFor="skills">Skills <small>(optional, up to {MAX_SKILLS})</small></label>
+          <SkillTags skills={profile.skills} onChange={list => update("skills", list)} />
+        </div>
+
+        <button type="submit">Create my profile card</button>
+        {submitted && Object.keys(errors).length > 0 && (
+          <p className="msg err" role="alert">Please fix the {Object.keys(errors).length} field(s) marked in red.</p>
+        )}
+      </form>
+
+      <aside>
+        <p className="count" style={{ textAlign: "left", marginBottom: 6 }}>Live draft</p>
+        <ProfileCard profile={profile} photoUrl={photoUrl} issued="" />
+      </aside>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

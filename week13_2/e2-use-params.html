@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13_2 | E2 · Reading Two URL Params | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@remix-run/router@1.16.0/dist/router.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-router/6.23.0/react-router.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-router-dom/6.23.0/react-router-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:640px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+.address{display:flex;gap:6px;align-items:center;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:6px;margin-bottom:14px}
+.address button{margin:0;padding:6px 12px}
+.address .host{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.address input{flex:1;border:0;background:var(--card);font-family:ui-monospace,monospace;padding:6px 10px}
+.address .path{flex:1;font-family:ui-monospace,monospace;background:var(--card);border-radius:8px;padding:6px 10px}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto;font-size:.85rem}
+
+.samples{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.samples a{font-family:ui-monospace,monospace;font-size:.82rem;padding:4px 10px;border:2px solid var(--a);border-radius:999px;color:var(--p);text-decoration:none}
+.result{border-radius:14px;padding:14px}
+.match{background:#dcfce7;color:#14532d}
+.nomatch{background:#fef3c7;color:#78350f}
+.pieces{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pieces div{background:#fff;border-radius:10px;padding:10px;color:#0f172a}
+.pieces b{display:block;font-size:1.3rem;color:#0f766e;overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 13_2</span></div>
+<div class="wrap">
+<h1>E2 · Reading Two URL Params</h1>
+<p class="lead">One route with two dynamic parts: <code>/products/:productId/reviews/:reviewId</code>. Type any path in the address bar (or tap a sample) and see what <code>useParams()</code> returns.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const { MemoryRouter, Routes, Route, Link, useParams, useLocation, useNavigate } = ReactRouterDOM;
+const PATTERN = "/products/:productId/reviews/:reviewId";
+const SAMPLES = ["/products/42/reviews/7", "/products/usb-drive/reviews/best", "/products/9/reviews/abc-123", "/products/42", "/reviews/7"];
+
+function AddressBar() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [draft, setDraft] = useState(pathname);
+
+  useEffect(() => { setDraft(pathname); }, [pathname]); // keep the box in sync after navigation
+
+  function go(e) {
+    e.preventDefault();
+    const path = draft.trim() || "/";
+    navigate(path.startsWith("/") ? path : "/" + path);
+  }
+
+  return (
+    <form className="address" onSubmit={go}>
+      <button type="button" aria-label="Back" onClick={() => navigate(-1)}>←</button>
+      <button type="button" aria-label="Forward" onClick={() => navigate(1)}>→</button>
+      <span className="host">shop.example</span>
+      <input aria-label="Path" value={draft} onChange={e => setDraft(e.target.value)} />
+      <button type="submit">Go</button>
+    </form>
+  );
+}
+
+function ReviewPage() {
+  const params = useParams();               // { productId, reviewId }
+  const { productId, reviewId } = params;
+  return (
+    <div className="result match">
+      <p>✅ This path matches <code>{PATTERN}</code></p>
+      <div className="pieces">
+        <div>productId<b>{productId}</b></div>
+        <div>reviewId<b>{reviewId}</b></div>
+      </div>
+      <pre style={{ marginTop: 10 }}>useParams() → {JSON.stringify(params, null, 2)}</pre>
+      <p><small>Tip: params are always strings, even "42".</small></p>
+    </div>
+  );
+}
+
+function NoMatch() {
+  const { pathname } = useLocation();
+  return (
+    <div className="result nomatch">
+      ❌ <code>{pathname}</code> does not match <code>{PATTERN}</code>, so this route is not rendered and there are no params to read.
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <MemoryRouter initialEntries={["/products/42/reviews/7"]}>
+      <AddressBar />
+      <div className="samples">{SAMPLES.map(s => <Link key={s} to={s}>{s}</Link>)}</div>
+      <Routes>
+        <Route path={PATTERN} element={<ReviewPage />} />
+        <Route path="*" element={<NoMatch />} />
+      </Routes>
+    </MemoryRouter>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

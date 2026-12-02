@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13_2 | E3 · Redirect After Submit | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@remix-run/router@1.16.0/dist/router.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-router/6.23.0/react-router.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-router-dom/6.23.0/react-router-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:820px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+.address{display:flex;gap:6px;align-items:center;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:6px;margin-bottom:14px}
+.address button{margin:0;padding:6px 12px}
+.address .host{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.address input{flex:1;border:0;background:var(--card);font-family:ui-monospace,monospace;padding:6px 10px}
+.address .path{flex:1;font-family:ui-monospace,monospace;background:var(--card);border-radius:8px;padding:6px 10px}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto;font-size:.85rem}
+
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+@media(max-width:640px){.layout{grid-template-columns:1fr}}
+.screen{border:2px solid var(--a);border-radius:16px;padding:16px;min-height:230px}
+.screen h2{color:var(--p);font-size:1.15rem;margin-bottom:8px}
+.stack{background:var(--soft);border-radius:16px;padding:14px}
+.stack h3{color:var(--p);font-size:1rem;margin-bottom:8px}
+.stack ol{list-style:none;display:flex;flex-direction:column-reverse;gap:6px}
+.stack li{font-family:ui-monospace,monospace;font-size:.85rem;background:var(--card);border-left:4px solid var(--line);border-radius:0 8px 8px 0;justify-content:space-between}
+.stack li.here{border-left-color:var(--p);font-weight:700}
+.stack li.fwd{opacity:.45}
+.check{display:flex;gap:8px;align-items:center;color:var(--text);margin:10px 0}
+.back-to{margin-top:10px;font-size:.9rem}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 13_2</span></div>
+<div class="wrap">
+<h1>E3 · Redirect After Submit</h1>
+<p class="lead">Submit the form with and without <code>{ replace: true }</code> and watch the history stack. With replace, the form page is swapped for the success page, so Back skips the form.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const { MemoryRouter, Routes, Route, Link, useLocation, useNavigate, useNavigationType } = ReactRouterDOM;
+// keeps our own copy of the history stack so it can be drawn on the page
+function useHistoryStack() {
+  const location = useLocation();
+  const type = useNavigationType(); // "PUSH" | "REPLACE" | "POP"
+  const [stack, setStack] = useState({ entries: [], index: -1 });
+
+  useEffect(() => {
+    setStack(prev => {
+      const entry = { key: location.key, path: location.pathname };
+      if (prev.index === -1) return { entries: [entry], index: 0 };
+      if (type === "PUSH") {
+        const entries = [...prev.entries.slice(0, prev.index + 1), entry];
+        return { entries, index: entries.length - 1 };
+      }
+      if (type === "REPLACE") {
+        const entries = prev.entries.map((e, i) => (i === prev.index ? entry : e));
+        return { entries, index: prev.index };
+      }
+      const i = prev.entries.findIndex(e => e.key === entry.key); // POP = Back/Forward
+      return { entries: prev.entries, index: i === -1 ? prev.index : i };
+    });
+  }, [location.key]);
+
+  return stack;
+}
+
+function Home() {
+  return (
+    <>
+      <h2>🏠 Home</h2>
+      <p>Open the form, submit it, then press Back on the success page.</p>
+      <Link to="/signup">Open the sign-up form →</Link>
+    </>
+  );
+}
+
+function SignUp() {
+  const navigate = useNavigate();
+  const [name, setName] = useState("");
+  const [useReplace, setUseReplace] = useState(true);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (name.trim() === "") return;
+    navigate("/success", { replace: useReplace, state: { name: name.trim() } });
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <h2>📝 Sign-up form</h2>
+      <label htmlFor="who">Your name</label>
+      <input id="who" value={name} onChange={e => setName(e.target.value)} placeholder="Nazarbek" />
+      <label className="check">
+        <input type="checkbox" checked={useReplace} onChange={e => setUseReplace(e.target.checked)} />
+        redirect with <code>{"{ replace: true }"}</code>
+      </label>
+      <button type="submit" disabled={name.trim() === ""}>Submit</button>
+    </form>
+  );
+}
+
+function Success() {
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  return (
+    <>
+      <h2>🎉 Thanks{state && state.name ? ", " + state.name : ""}!</h2>
+      <p>You were redirected here after submitting.</p>
+      <button type="button" className="secondary" onClick={() => navigate(-1)}>← Back</button>
+    </>
+  );
+}
+
+function Shell() {
+  const stack = useHistoryStack();
+  const { pathname } = useLocation();
+  const backTo = stack.index > 0 ? stack.entries[stack.index - 1].path : null;
+  return (
+    <>
+      <div className="address"><span className="host">demo.app</span><span className="path">{pathname}</span></div>
+      <div className="layout">
+        <div className="screen">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="/success" element={<Success />} />
+          </Routes>
+        </div>
+        <aside className="stack" aria-live="polite">
+          <h3>History stack (top = newest)</h3>
+          <ol>
+            {stack.entries.map((e, i) => (
+              <li key={i} className={i === stack.index ? "here" : i > stack.index ? "fwd" : ""}>
+                <span>{e.path}</span>{i === stack.index && <span>◀ here</span>}
+              </li>
+            ))}
+          </ol>
+          <p className="back-to">Back goes to: <b>{backTo || "nothing (would leave the app)"}</b></p>
+        </aside>
+      </div>
+    </>
+  );
+}
+
+function App() {
+  const [run, setRun] = useState(0); // changing the key restarts the demo with a fresh history
+  return (
+    <>
+      <MemoryRouter key={run}><Shell /></MemoryRouter>
+      <button type="button" className="secondary" style={{ marginTop: 12 }} onClick={() => setRun(r => r + 1)}>↺ Reset demo</button>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

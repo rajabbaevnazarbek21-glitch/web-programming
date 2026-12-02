@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13_1 | E3 · Pick Your Top 3 Skills | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:640px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+fieldset{border:0}
+legend{font-weight:700;color:var(--p);margin-bottom:10px}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+label.skill{display:flex;align-items:center;gap:10px;margin:0;padding:12px 14px;border:2px solid var(--line);border-radius:14px;cursor:pointer;color:var(--text);font-weight:600;transition:border-color .15s,background .15s}
+label.skill:hover{border-color:var(--a)}
+label.skill.on{border-color:var(--p);background:var(--soft)}
+label.skill .emoji{font-size:1.3rem}
+.tally{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700}
+.dots{display:flex;gap:6px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--a)}
+.dots i.fill{background:var(--a)}
+.dots i.extra{background:#dc2626;border-color:#dc2626}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 13_1</span></div>
+<div class="wrap">
+<h1>E3 · Pick Your Top 3 Skills</h1>
+<p class="lead">Six skill checkboxes, a live counter, and a warning as soon as more than 3 are picked.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const SKILLS = [
+  { name: "HTML", emoji: "🧱" },
+  { name: "CSS", emoji: "🎨" },
+  { name: "JavaScript", emoji: "⚡" },
+  { name: "React", emoji: "⚛️" },
+  { name: "Git & GitHub", emoji: "🌱" },
+  { name: "SQL", emoji: "🗄️" },
+];
+const MAX = 3;
+
+function App() {
+  const [picked, setPicked] = useState([]);
+
+  function toggle(name) {
+    setPicked(prev => prev.includes(name) ? prev.filter(s => s !== name) : [...prev, name]);
+  }
+
+  const over = picked.length > MAX;
+  const dots = Math.max(MAX, picked.length);
+
+  return (
+    <>
+      <fieldset>
+        <legend>Which skills are you strongest in? Pick up to {MAX}.</legend>
+        <div className="skills">
+          {SKILLS.map(s => (
+            <label key={s.name} className={"skill" + (picked.includes(s.name) ? " on" : "")}>
+              <input type="checkbox" checked={picked.includes(s.name)} onChange={() => toggle(s.name)} />
+              <span className="emoji" aria-hidden="true">{s.emoji}</span> {s.name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="tally" aria-live="polite">
+        <span className="dots" aria-hidden="true">
+          {Array.from({ length: dots }, (_, i) => (
+            <i key={i} className={i >= MAX && i < picked.length ? "extra" : i < picked.length ? "fill" : ""}></i>
+          ))}
+        </span>
+        <span>{picked.length} selected (max {MAX})</span>
+      </div>
+
+      {over && <p className="msg err" role="alert">⚠️ You picked {picked.length} skills. Please keep only {MAX}.</p>}
+      {!over && picked.length > 0 && <p className="msg ok">Top skills: {picked.join(", ")}</p>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
