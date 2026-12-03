@@ -36,6 +36,15 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
 .search input{flex:1 1 280px}
 .search button{margin:0}
 .hint{color:var(--muted);font-size:.85rem;margin-top:8px}
+.finder-title{font-weight:700;color:var(--p);margin-bottom:6px}
+.finder-title label{margin:0;display:inline}
+.coords-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:start;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.coords-row .finder-title{grid-column:1/-1;margin-bottom:0}
+.coords-row label{margin:0 0 4px}
+.coords-row button{margin:24px 0 0}
+.range{display:block;color:var(--muted);font-size:.75rem;margin-top:3px}
+.range.bad{color:#dc2626;font-weight:700}
+@media(max-width:640px){.coords-row{grid-template-columns:1fr 1fr}.coords-row button{grid-column:1/-1;margin-top:4px}}
 .matches{margin-top:10px}
 .matches li{padding:0;border:0;background:none;margin-bottom:6px}
 button.match{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--card);color:var(--text);border-radius:10px;border-left:5px solid var(--a);font-weight:400;margin:0}
@@ -87,7 +96,7 @@ button.match:hover{background:var(--line)}
 <div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 12_2 · Homework</span></div>
 <div class="wrap">
 <h1>Weather Wardrobe 🧥☀️</h1>
-<p class="lead">Live weather from the free Open-Meteo API, turned into advice: what to wear and whether it is a good time for a walk. Search a city, type coordinates, tap a quick pick or use your location.</p>
+<p class="lead">Live weather from the free Open-Meteo API, turned into advice: what to wear and whether it is a good time for a walk. Search a city, type latitude &amp; longitude, tap a quick pick or use your location.</p>
 <div id="root"></div>
 </div>
 <footer>&copy; 2026 Nazarbek · Gachon University</footer>

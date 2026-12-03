@@ -74,6 +74,8 @@ function WeatherDashboard() {
   function pickPlace(newPlace) {
     setSimulate(null);
     setPlace(newPlace);
+    // same coordinates as before? the effect would not re-run, so ask for a fresh fetch
+    if (newPlace.lat === place.lat && newPlace.lon === place.lon) setAttempt(a => a + 1);
   }
 
   function retry() {
