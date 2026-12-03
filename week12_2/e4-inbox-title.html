@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 12_2 | E4 · Inbox Count in the Tab Title | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:640px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+code{background:var(--soft);padding:1px 6px;border-radius:6px}
+.browser{border:2px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.tabbar{background:var(--soft);padding:8px 8px 0;display:flex}
+.tab{background:var(--card);border-radius:10px 10px 0 0;padding:7px 14px;font-size:.88rem;display:flex;align-items:center;gap:8px;max-width:100%}
+.badge{background:#dc2626;color:#fff;border-radius:999px;font-size:.72rem;font-weight:800;padding:0 7px}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mail li{gap:10px}
+.mail li.unread{font-weight:700;border-left-color:#dc2626}
+.mail li.read{opacity:.65}
+.mail small{display:block;font-weight:400;color:var(--muted)}
+.mail button{padding:4px 12px;font-size:.8rem;margin:0}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 12_2</span></div>
+<div class="wrap">
+<h1>E4 · Inbox Count in the Tab Title</h1>
+<p class="lead">The unread count is calculated from the messages, and an effect copies it into <code>document.title</code> whenever it changes, like <b>Inbox (3)</b>. The fake browser tab below shows the same title, because the real tab is hidden inside the homework page.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const FIRST_MESSAGES = [
+  { id: 1, from: "Course hub", subject: "Week 12_2 tasks are open", read: false },
+  { id: 2, from: "GitHub", subject: "Your Pages site was published", read: false },
+  { id: 3, from: "Study group", subject: "Meet before the quiz?", read: true },
+];
+const NEW_SUBJECTS = ["Reminder: React quiz on Friday", "New comment on your repo", "Library book is due", "Team project meeting"];
+
+function App() {
+  const [messages, setMessages] = useState(FIRST_MESSAGES);
+  const unread = messages.filter(m => !m.read).length;    // derived from state, not stored
+  const title = unread > 0 ? "Inbox (" + unread + ") · Nazarbek" : "Inbox · all read";
+
+  // external system: the browser tab title
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
+  function toggle(id) {
+    setMessages(prev => prev.map(m => (m.id === id ? { ...m, read: !m.read } : m)));
+  }
+
+  function newMessage() {
+    setMessages(prev => [
+      { id: Date.now(), from: "Inbox bot", subject: NEW_SUBJECTS[prev.length % NEW_SUBJECTS.length], read: false },
+      ...prev,
+    ]);
+  }
+
+  return (
+    <>
+      <div className="browser" aria-hidden="true">
+        <div className="tabbar">
+          <div className="tab">📬 <span>{title}</span>{unread > 0 && <span className="badge">{unread}</span>}</div>
+        </div>
+      </div>
+      <div className="toolbar">
+        <button type="button" onClick={newMessage}>📨 New message arrives</button>
+        <button type="button" className="secondary" onClick={() => setMessages(prev => prev.map(m => ({ ...m, read: true })))}>Mark all read</button>
+      </div>
+      <ul className="mail" aria-live="polite">
+        {messages.map(m => (
+          <li key={m.id} className={m.read ? "read" : "unread"}>
+            <span>{m.subject}<small>from {m.from}</small></span>
+            <button type="button" className="secondary" onClick={() => toggle(m.id)}>{m.read ? "Mark unread" : "Mark read"}</button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

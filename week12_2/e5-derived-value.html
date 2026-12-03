@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 12_2 | E5 · Don’t Store What You Can Calculate | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:900px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+code{background:var(--soft);padding:1px 6px;border-radius:6px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.compare{grid-template-columns:1fr}}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px}
+.card.bad{border-color:#f87171}
+.card.good{border-color:var(--a)}
+.card h2{font-size:1.05rem;margin-bottom:6px}
+.card.bad h2{color:#b91c1c}
+.card.good h2{color:var(--p)}
+.out{margin:10px 0;padding:10px;border-radius:12px;background:var(--soft)}
+.out b{font-size:1.2rem}
+.renders{font-family:ui-monospace,monospace;font-size:.85rem}
+.renders b{font-size:1.3rem}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;font-size:.78rem;overflow:auto}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 12_2</span></div>
+<div class="wrap">
+<h1>E5 · Don’t Store What You Can Calculate</h1>
+<p class="lead">Both cards build a full name. The left one copies it into extra state with <code>useEffect</code>, which costs an extra render on every keystroke. The right one simply calculates it during rendering. Type and compare the render counters.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+function NameInputs({ first, last, setFirst, setLast, id }) {
+  return (
+    <>
+      <label htmlFor={id + "-first"}>First name</label>
+      <input id={id + "-first"} value={first} onChange={e => setFirst(e.target.value)} />
+      <label htmlFor={id + "-last"}>Last name</label>
+      <input id={id + "-last"} value={last} onChange={e => setLast(e.target.value)} />
+    </>
+  );
+}
+
+// ❌ stores fullName in state and keeps it in sync with an effect
+function StoredCopy() {
+  const renders = useRef(0);
+  renders.current += 1;
+  const [first, setFirst] = useState("Nazarbek");
+  const [last, setLast] = useState("Rajabbaev");
+  const [fullName, setFullName] = useState("");
+
+  useEffect(() => {
+    setFullName((first + " " + last).trim());   // second render every time
+  }, [first, last]);
+
+  return (
+    <section className="card bad">
+      <h2>❌ Stored + synced with useEffect</h2>
+      <NameInputs id="bad" first={first} last={last} setFirst={setFirst} setLast={setLast} />
+      <div className="out">Full name: <b>{fullName}</b></div>
+      <p className="renders">renders: <b>{renders.current}</b></p>
+      <pre>{`const [fullName, setFullName] = useState("");
+useEffect(() => {
+  setFullName(first + " " + last);
+}, [first, last]);`}</pre>
+    </section>
+  );
+}
+
+// ✅ calculates everything during rendering
+function Calculated() {
+  const renders = useRef(0);
+  renders.current += 1;
+  const [first, setFirst] = useState("Nazarbek");
+  const [last, setLast] = useState("Rajabbaev");
+
+  const fullName = (first + " " + last).trim();
+  const initials = (first.trim().charAt(0) + last.trim().charAt(0)).toUpperCase();
+  const letters = fullName.replace(/\s/g, "").length;
+
+  return (
+    <section className="card good">
+      <h2>✅ Calculated during render</h2>
+      <NameInputs id="good" first={first} last={last} setFirst={setFirst} setLast={setLast} />
+      <div className="out">Full name: <b>{fullName}</b><br />Initials: <b>{initials}</b> · {letters} letters</div>
+      <p className="renders">renders: <b>{renders.current}</b></p>
+      <pre>{`const fullName = (first + " " + last).trim();
+const initials = first[0] + last[0];   // no extra state, no effect`}</pre>
+    </section>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <div className="compare">
+        <StoredCopy />
+        <Calculated />
+      </div>
+      <p className="msg ok" style={{ marginTop: 14 }}>
+        Rule: if a value can be calculated from props or state you already have, calculate it while rendering.
+        No extra <code>useState</code>, no <code>useEffect</code>, and it can never be out of date.
+      </p>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
