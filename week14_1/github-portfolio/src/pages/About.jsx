@@ -12,7 +12,7 @@ function GitHubProfile() {
       <div>
         <h2>{user.name || PROFILE.name}</h2>
         <p className="handle">@{user.login}</p>
-        <p>{user.bio || "No bio on GitHub yet."}</p>
+        <p className="bio">{user.bio || PROFILE.bio}</p>
         <div className="gh-stats">
           <span><b>{user.followers}</b> followers</span>
           <span><b>{user.following}</b> following</span>

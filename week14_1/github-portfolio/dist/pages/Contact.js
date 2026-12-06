@@ -3,7 +3,7 @@
 // pages/Contact.jsx — route "/contact": a controlled form that logs each submission to the console
 // Rajabbaev Nazarbek · 202637334
 const BLANK_MESSAGE = { name: "", email: "", reason: "Project feedback", message: "" };
-const REASONS = ["Project feedback", "Working together", "Question about my homework", "Just saying hi"];
+const REASONS = ["Project feedback", "Internship or job opportunity", "Working together", "Question about my homework", "Just saying hi"];
 function checkMessage(form) {
     const errors = {};
     if (form.name.trim().length < 2)

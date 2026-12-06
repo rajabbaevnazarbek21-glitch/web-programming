@@ -21,6 +21,7 @@ function Home() {
                     "Hi, I'm ",
                     PROFILE.short,
                     " \uD83D\uDC4B"),
+                React.createElement("p", { className: "tagline" }, PROFILE.bio),
                 React.createElement("p", { className: "intro" }, PROFILE.intro),
                 React.createElement("div", { className: "cta" },
                     React.createElement(Link, { className: "btn", to: "/projects" }, "See my projects"),

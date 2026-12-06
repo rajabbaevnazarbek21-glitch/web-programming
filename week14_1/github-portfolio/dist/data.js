@@ -9,6 +9,7 @@ const PROFILE = {
     studentId: "202637334",
     school: "Gachon University",
     course: "K0126002 Web Programming",
+    bio: "Web developer in training 💻 React · JavaScript · HTML/CSS · Gachon University · Open to internships and junior roles",
     intro: "I am a student at Gachon University learning web development. I like turning small everyday problems into simple, friendly web apps.",
     skills: ["HTML", "CSS", "JavaScript", "React", "React Router", "Fetch API", "GitHub API", "Git & GitHub", "Accessibility"],
 };

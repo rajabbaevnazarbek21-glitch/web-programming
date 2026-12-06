@@ -22,6 +22,7 @@ function Home() {
         <div>
           <p className="eyebrow">{PROFILE.course}</p>
           <h1>Hi, I'm {PROFILE.short} 👋</h1>
+          <p className="tagline">{PROFILE.bio}</p>
           <p className="intro">{PROFILE.intro}</p>
           <div className="cta">
             <Link className="btn" to="/projects">See my projects</Link>

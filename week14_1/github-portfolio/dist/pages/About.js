@@ -13,7 +13,7 @@ function GitHubProfile() {
             React.createElement("p", { className: "handle" },
                 "@",
                 user.login),
-            React.createElement("p", null, user.bio || "No bio on GitHub yet."),
+            React.createElement("p", { className: "bio" }, user.bio || PROFILE.bio),
             React.createElement("div", { className: "gh-stats" },
                 React.createElement("span", null,
                     React.createElement("b", null, user.followers),
