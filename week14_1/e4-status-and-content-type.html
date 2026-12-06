@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14_1 | E4 · Check Status and Content-Type First | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:980px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;font-size:.8rem;overflow:auto;white-space:pre-wrap}
+.spinner{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--p);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:720px){.tests{grid-template-columns:1fr}}
+.test{border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.test h2{font-size:.95rem;color:var(--p)}
+.test small{color:var(--muted)}
+.test .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.test .btns button{margin:0;padding:6px 12px;font-size:.82rem}
+.report{border:2px solid var(--a);border-radius:16px;padding:14px}
+.report h3{color:var(--p);font-size:1rem;margin-bottom:8px}
+.steps{list-style:none}
+.steps li{font-family:ui-monospace,monospace;font-size:.85rem;justify-content:flex-start;gap:10px}
+.steps li.no{border-left-color:#dc2626;background:#fef2f2;color:#991b1b}
+.final{margin-top:8px;font-weight:700}
+.final.good{color:#15803d}
+.final.bad{color:#dc2626}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_1</span></div>
+<div class="wrap">
+<h1>E4 · Check Status and Content-Type First</h1>
+<p class="lead">A response with HTTP 200 can still be an HTML page (for example a login or error page). The careful reader checks <code>res.ok</code>, the status and the <code>Content-Type</code> before calling <code>res.json()</code>. Run each test both ways.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const TESTS = [
+  { id: "json", title: "✅ Real JSON", note: "GET /posts/1 → 200, application/json",
+    request: () => fetch("https://jsonplaceholder.typicode.com/posts/1") },
+  { id: "missing", title: "🚫 Missing post", note: "GET /posts/99999 → 404",
+    request: () => fetch("https://jsonplaceholder.typicode.com/posts/99999") },
+  { id: "html", title: "🧨 HTML page with 200", note: "a login page returned instead of data",
+    request: async () => {
+      const url = URL.createObjectURL(new Blob(["<!DOCTYPE html><html><body><h1>Please log in</h1></body></html>"], { type: "text/html" }));
+      try { return await fetch(url); } finally { URL.revokeObjectURL(url); }
+    } },
+];
+
+// ✅ the careful way: check everything before parsing
+async function carefulJson(res, step) {
+  step("res.status = " + res.status, true);
+  step("res.ok = " + res.ok, res.ok);
+  if (!res.ok) throw new Error("Stopped: HTTP " + res.status + " is not a success.");
+  const type = res.headers.get("content-type") || "(none)";
+  const isJson = type.includes("application/json");
+  step("content-type = " + type, isJson);
+  if (!isJson) throw new Error("Stopped: expected JSON but the server sent " + type + ".");
+  const data = await res.json();
+  step("res.json() parsed fine", true);
+  return data;
+}
+
+// ❌ the careless way: parse whatever comes back
+async function carelessJson(res, step) {
+  step("(no checks) calling res.json() directly…", true);
+  const data = await res.json();
+  step("res.json() returned " + JSON.stringify(data).slice(0, 60), true);
+  return data;
+}
+
+function App() {
+  const [report, setReport] = useState(null);
+
+  async function run(test, careful) {
+    const steps = [];
+    const step = (text, ok) => steps.push({ text, ok });
+    let final;
+    try {
+      const res = await test.request();
+      const data = await (careful ? carefulJson(res, step) : carelessJson(res, step));
+      const empty = data && typeof data === "object" && Object.keys(data).length === 0;
+      final = careful
+        ? { good: true, text: "✔ Got real data: \"" + String(data.title).slice(0, 40) + "…\"" }
+        : { good: !empty, text: empty ? "⚠ No error, but the data is an empty object {}: a silent bug!" : "✔ Got data (this time it worked)" };
+    } catch (err) {
+      final = careful
+        ? { good: true, text: "✔ Problem caught with a clear message: " + err.message }
+        : { good: false, text: "✘ Crashed with " + err.name + ": " + err.message };
+    }
+    setReport({ title: test.title + (careful ? " · careful" : " · careless"), steps, final });
+  }
+
+  return (
+    <>
+      <div className="tests">
+        {TESTS.map(t => (
+          <div className="test" key={t.id}>
+            <h2>{t.title}</h2>
+            <small>{t.note}</small>
+            <div className="btns">
+              <button type="button" onClick={() => run(t, true)}>Careful</button>
+              <button type="button" className="secondary" onClick={() => run(t, false)}>Careless</button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {report ? (
+        <section className="report" aria-live="polite">
+          <h3>{report.title}</h3>
+          <ul className="steps">
+            {report.steps.map((s, i) => <li key={i} className={s.ok ? "" : "no"}>{s.ok ? "✔" : "✘"} {s.text}</li>)}
+          </ul>
+          <p className={"final " + (report.final.good ? "good" : "bad")}>{report.final.text}</p>
+        </section>
+      ) : (
+        <p className="msg ok">Pick a test above. Try “HTML page with 200” with both buttons to see why the checks matter.</p>
+      )}
+
+      <pre style={{ marginTop: 14 }}>{`const res = await fetch(url);
+if (!res.ok) throw new Error("HTTP " + res.status);
+const type = res.headers.get("content-type") || "";
+if (!type.includes("application/json")) throw new Error("Not JSON: " + type);
+const data = await res.json();`}</pre>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

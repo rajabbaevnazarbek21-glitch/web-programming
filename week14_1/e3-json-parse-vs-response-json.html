@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14_1 | E3 · JSON.parse vs response.json() | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:980px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;font-size:.8rem;overflow:auto;white-space:pre-wrap}
+.spinner{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--p);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.duo{grid-template-columns:1fr}}
+.side{border:2px solid var(--a);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.side h2{font-size:1.05rem;color:var(--p)}
+.chip{align-self:flex-start;font-size:.75rem;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--p)}
+textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:.85rem}
+.out{border-radius:10px;padding:8px 10px;font-family:ui-monospace,monospace;font-size:.82rem;white-space:pre-wrap}
+.out.good{background:#dcfce7;color:#14532d}
+.out.bad{background:#fee2e2;color:#991b1b}
+.log{list-style:none;font-family:ui-monospace,monospace;font-size:.8rem;min-height:6em}
+.log li{padding:4px 8px}
+.log li.bad{border-left-color:#dc2626;background:#fef2f2;color:#991b1b}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btns button{margin:0}
+.table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.9rem}
+.table th,.table td{border:1px solid var(--line);padding:8px;text-align:left}
+.table th{background:var(--soft);color:var(--p)}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_1</span></div>
+<div class="wrap">
+<h1>E3 · JSON.parse vs response.json()</h1>
+<p class="lead"><code>JSON.parse(text)</code> works on a string you already have and answers immediately. <code>response.json()</code> reads a fetch body: it returns a Promise, and the body can only be read once.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const SAMPLE = '{ "course": "Web Programming", "week": 14, "topics": ["fetch", "JSON"] }';
+const URL_TODO = "https://jsonplaceholder.typicode.com/todos/1";
+
+function ParseSide() {
+  const [text, setText] = useState(SAMPLE);
+  let output;
+  try {
+    const value = JSON.parse(text);                // synchronous: the result is here right now
+    output = <div className="out good">typeof result → "{typeof value}"{"\n"}{JSON.stringify(value, null, 2)}</div>;
+  } catch (err) {
+    output = <div className="out bad">❌ {err.name}: {err.message}</div>;
+  }
+  return (
+    <section className="side">
+      <span className="chip">SYNCHRONOUS</span>
+      <h2>JSON.parse(text)</h2>
+      <label htmlFor="json-text">Edit the JSON string (try deleting a quote):</label>
+      <textarea id="json-text" value={text} onChange={e => setText(e.target.value)} />
+      {output}
+    </section>
+  );
+}
+
+function ResponseSide() {
+  const [log, setLog] = useState([]);
+  const add = (line, bad) => setLog(prev => [...prev, { line, bad }]);
+
+  async function readOnce() {
+    setLog([]);
+    try {
+      const res = await fetch(URL_TODO);
+      const pending = res.json();                    // not the data yet!
+      add("res.json() returned → " + (pending instanceof Promise ? "a Promise" : typeof pending));
+      const data = await pending;                    // wait for the body to be read and parsed
+      add("await res.json() → " + JSON.stringify(data));
+    } catch (err) {
+      add("❌ " + err.message, true);
+    }
+  }
+
+  async function readTwice() {
+    setLog([]);
+    try {
+      const res = await fetch(URL_TODO);
+      await res.json();
+      add("1st read ✔ bodyUsed = " + res.bodyUsed);
+      await res.json();                              // the stream is already used up
+      add("2nd read ✔ (should not happen)");
+    } catch (err) {
+      add("2nd read ❌ " + err.name + ": " + err.message, true);
+    }
+  }
+
+  return (
+    <section className="side">
+      <span className="chip">ASYNC · ONE READ</span>
+      <h2>await response.json()</h2>
+      <div className="btns">
+        <button type="button" onClick={readOnce}>Fetch and read once</button>
+        <button type="button" className="secondary" onClick={readTwice}>Read the body twice</button>
+      </div>
+      <ul className="log" aria-live="polite">{log.map((l, i) => <li key={i} className={l.bad ? "bad" : ""}>{l.line}</li>)}</ul>
+    </section>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <div className="duo">
+        <ParseSide />
+        <ResponseSide />
+      </div>
+      <table className="table">
+        <thead><tr><th></th><th>JSON.parse(text)</th><th>response.json()</th></tr></thead>
+        <tbody>
+          <tr><th>Input</th><td>a string you already have</td><td>the body of a fetch Response</td></tr>
+          <tr><th>Returns</th><td>the value, immediately</td><td>a Promise (use await)</td></tr>
+          <tr><th>Can repeat?</th><td>yes, as often as you like</td><td>no, the body is read once</td></tr>
+          <tr><th>Bad JSON</th><td>throws SyntaxError right away</td><td>the Promise rejects with SyntaxError</td></tr>
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

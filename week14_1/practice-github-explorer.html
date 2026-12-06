@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14_1 · Practice | Practice · GitHub Repository Explorer | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:980px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;font-size:.8rem;overflow:auto;white-space:pre-wrap}
+.spinner{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--p);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1 1 240px;font-family:ui-monospace,monospace}
+.search button{margin:0}
+.try{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 16px;font-size:.85rem;color:var(--muted)}
+.try button{background:transparent;color:var(--p);border:2px solid var(--line);padding:3px 12px;font-size:.8rem;margin:0;font-family:ui-monospace,monospace}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar h2{font-size:1.05rem;color:var(--p)}
+.bar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px;border:2px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);background:var(--card);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--a);transform:translateY(-3px)}
+.card h3{font-size:1rem;color:var(--p);overflow-wrap:anywhere}
+.card p{font-size:.88rem;color:var(--muted);flex:1}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.state{text-align:center;padding:30px 10px;border:2px dashed var(--line);border-radius:14px;color:var(--muted)}
+.state.bad{border-color:#fca5a5;color:#991b1b;background:#fef2f2}
+.state .big{font-size:2.4rem}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_1 · Practice</span></div>
+<div class="wrap">
+<h1>Practice · GitHub Repository Explorer</h1>
+<p class="lead">Type any GitHub username to see its 10 most recently updated repositories. Each card opens the repo on GitHub. Unknown names show a 404 message, and the dropdown filters by language.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const LANG_COLORS = { JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#563d7c", Python: "#3572A5", Java: "#b07219", C: "#555555", "C++": "#f34b7d", Go: "#00ADD8", Rust: "#dea584", Ruby: "#701516", Shell: "#89e051" };
+const TRY_NAMES = ["rajabbaevnazarbek21-glitch", "octocat", "no-such-user-404-xyz"];
+
+function timeAgo(iso) {
+  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  if (days < 1) return "today";
+  if (days === 1) return "yesterday";
+  if (days < 30) return days + " days ago";
+  const months = Math.floor(days / 30);
+  if (months < 12) return months + (months === 1 ? " month ago" : " months ago");
+  const years = Math.floor(days / 365);
+  return years + (years === 1 ? " year ago" : " years ago");
+}
+
+function RepoCard({ repo }) {
+  const lang = repo.language || "Other";
+  return (
+    <a className="card" href={repo.html_url} target="_blank" rel="noopener noreferrer">
+      <h3>📦 {repo.name}</h3>
+      <p>{repo.description || "No description."}</p>
+      <div className="meta">
+        <span><i className="dot" style={{ background: LANG_COLORS[lang] || "#94a3b8" }}></i>{lang}</span>
+        <span>★ {repo.stargazers_count}</span>
+        <span>updated {timeAgo(repo.updated_at)}</span>
+      </div>
+    </a>
+  );
+}
+
+function App() {
+  const [input, setInput] = useState(TRY_NAMES[0]);
+  const [username, setUsername] = useState(TRY_NAMES[0]);
+  const [repos, setRepos] = useState([]);
+  const [status, setStatus] = useState("loading"); // loading | done | notfound | error
+  const [message, setMessage] = useState("");
+  const [language, setLanguage] = useState("All");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setStatus("loading");
+    setLanguage("All");
+    const url = "https://api.github.com/users/" + encodeURIComponent(username) + "/repos?sort=updated&per_page=10";
+
+    fetch(url, { signal: controller.signal })
+      .then(async res => {
+        if (res.status === 404) { setRepos([]); setStatus("notfound"); return; }
+        if (res.status === 403 || res.status === 429) throw new Error("GitHub's limit of 60 requests per hour was reached. Try again later.");
+        if (!res.ok) throw new Error("GitHub answered with HTTP " + res.status + ".");
+        setRepos(await res.json());
+        setStatus("done");
+      })
+      .catch(err => {
+        if (err.name === "AbortError") return; // a newer search replaced this one
+        setMessage(err instanceof TypeError ? "Could not reach GitHub. Check your internet connection." : err.message);
+        setStatus("error");
+      });
+
+    return () => controller.abort();
+  }, [username]);
+
+  function search(e) {
+    e.preventDefault();
+    const name = input.trim();
+    if (name) setUsername(name);
+  }
+
+  function pick(name) {
+    setInput(name);
+    setUsername(name);
+  }
+
+  const languages = ["All", ...new Set(repos.map(r => r.language || "Other"))];
+  const shown = language === "All" ? repos : repos.filter(r => (r.language || "Other") === language);
+
+  return (
+    <>
+      <form className="search" onSubmit={search}>
+        <input aria-label="GitHub username" value={input} onChange={e => setInput(e.target.value)} placeholder="GitHub username" />
+        <button type="submit">🔭 Explore</button>
+      </form>
+      <div className="try">
+        <span>Try:</span>
+        {TRY_NAMES.map(n => <button key={n} type="button" onClick={() => pick(n)}>{n}</button>)}
+      </div>
+
+      {status === "loading" && <div className="state" role="status"><span className="spinner" aria-hidden="true"></span> Loading @{username}'s repositories…</div>}
+
+      {status === "notfound" && (
+        <div className="state bad" role="alert">
+          <div className="big">404</div>
+          <p>GitHub has no user called <b>@{username}</b>. Check the spelling.</p>
+        </div>
+      )}
+
+      {status === "error" && <div className="state bad" role="alert"><p>⚠ {message}</p></div>}
+
+      {status === "done" && (
+        <>
+          <div className="bar">
+            <h2>@{username}: {repos.length} most recently updated repos</h2>
+            {repos.length > 0 && (
+              <label style={{ margin: 0 }}>
+                Language{" "}
+                <select value={language} onChange={e => setLanguage(e.target.value)}>
+                  {languages.map(l => <option key={l}>{l}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+          {repos.length === 0
+            ? <div className="state"><p>@{username} has no public repositories yet.</p></div>
+            : <div className="grid">{shown.map(r => <RepoCard key={r.id} repo={r} />)}</div>}
+        </>
+      )}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

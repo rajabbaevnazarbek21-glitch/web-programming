@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14_1 | E1 · Why useEffect Can’t Be async | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:980px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;font-size:.8rem;overflow:auto;white-space:pre-wrap}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--p);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.controls button{background:transparent;color:var(--p);border:2px solid var(--a);margin:0}
+.controls button.on{background:var(--p);color:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+.panel{border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.panel.good{border-color:var(--a)}
+.panel.bad{border-color:#f87171}
+.panel h2{font-size:1rem}
+.panel.good h2{color:var(--p)}
+.panel.bad h2{color:#b91c1c}
+.result{background:var(--soft);border-radius:12px;padding:10px;min-height:64px}
+.crash{background:#fef2f2;color:#991b1b;border-radius:12px;padding:12px;font-weight:600}
+.crash code{background:#fee2e2}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_1</span></div>
+<div class="wrap">
+<h1>E1 · Why useEffect Can’t Be async</h1>
+<p class="lead">Both panels load the user you pick. The left one puts an <code>async</code> function <i>inside</i> the effect and returns a real cleanup. The right one makes the effect itself <code>async</code>, so it returns a Promise. It works on the first load, but <b>pick another user</b> and it breaks: React tries to call that Promise as the cleanup.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function loadUser(id, signal) {
+  const res = await fetch("https://jsonplaceholder.typicode.com/users/" + id, { signal });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const user = await res.json();
+  await sleep(400); // a short pause so the loading state is visible
+  return user;
+}
+
+function Result({ user, loading }) {
+  return (
+    <div className="result" aria-live="polite">
+      {loading ? <p><span className="spinner" aria-hidden="true"></span> loading…</p>
+        : user ? <p>👤 <b>{user.name}</b><br /><small>{user.email} · user {user.id}</small></p>
+        : <p>–</p>}
+    </div>
+  );
+}
+
+// ✅ async function INSIDE the effect; the effect returns a real cleanup function
+function GoodPanel({ id }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      setLoading(true);
+      try {
+        setUser(await loadUser(id, controller.signal));
+        setLoading(false);
+      } catch (err) {
+        if (err.name !== "AbortError") setLoading(false);
+      }
+    }
+    load();
+    return () => controller.abort();   // cleanup: cancel the old request
+  }, [id]);
+
+  return (
+    <section className="panel good">
+      <h2>✅ async function inside the effect</h2>
+      <Result user={user} loading={loading} />
+      <pre>{`useEffect(() => {
+  const controller = new AbortController();
+  async function load() { ... }
+  load();
+  return () => controller.abort();
+}, [id]);`}</pre>
+    </section>
+  );
+}
+
+// ❌ the effect itself is async: it returns a Promise, not a cleanup function
+function AsyncEffectPanel({ id }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(async () => {
+    setLoading(true);
+    setUser(await loadUser(id));
+    setLoading(false);
+  }, [id]);
+
+  return (
+    <section className="panel bad">
+      <h2>❌ useEffect(async () =&gt; …)</h2>
+      <Result user={user} loading={loading} />
+      <pre>{`useEffect(async () => {
+  setUser(await loadUser(id));
+}, [id]);  // returns a Promise`}</pre>
+    </section>
+  );
+}
+
+// catches the crash so only this panel breaks, not the whole page
+class CrashCatcher extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    return this.state.error ? this.props.fallback(this.state.error) : this.props.children;
+  }
+}
+
+function App() {
+  const [id, setId] = useState(1);
+  const [resetKey, setResetKey] = useState(0);
+
+  return (
+    <>
+      <div className="controls">
+        <span>Load user:</span>
+        {[1, 2, 3, 4].map(n => (
+          <button key={n} type="button" className={n === id ? "on" : ""} onClick={() => setId(n)}>{n}</button>
+        ))}
+      </div>
+      <div className="duo">
+        <GoodPanel id={id} />
+        <CrashCatcher
+          key={resetKey}
+          fallback={error => (
+            <section className="panel bad">
+              <h2>❌ useEffect(async () =&gt; …)</h2>
+              <div className="crash" role="alert">
+                💥 The panel crashed when the dependency changed:<br /><code>{error.name}: {error.message}</code>
+                <p style={{ marginTop: 8, fontWeight: 400 }}>
+                  React stored the returned Promise as the "cleanup" and tried to call it before running the effect again.
+                </p>
+              </div>
+              <button type="button" onClick={() => setResetKey(k => k + 1)}>↻ Reset this panel</button>
+            </section>
+          )}
+        >
+          <AsyncEffectPanel id={id} />
+        </CrashCatcher>
+      </div>
+      <p className="msg ok" style={{ marginTop: 12 }}>
+        Why: an <code>async</code> function always returns a Promise, but React expects an effect to return nothing or a cleanup
+        function. So the async version has no way to cancel old requests, and when the dependency changes React calls the
+        Promise as if it were the cleanup, which throws. Put the async function <b>inside</b> the effect instead.
+        (React also warns about this in the console.)
+      </p>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
