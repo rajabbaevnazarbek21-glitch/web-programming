@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>TravelTogether</title>
+  <circle cx="32" cy="32" r="32" fill="#4040f2"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" transform="translate(13 14) scale(1.55)">
+    <path d="M21 3 3 10.6l7 2.6L12.8 21 21 3z"/><path d="M10 13.2 21 3"/>
+  </g>
+</svg>

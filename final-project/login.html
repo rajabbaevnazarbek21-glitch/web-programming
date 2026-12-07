@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0b0b22">
+    <meta name="description" content="Log in or create an account to keep your trips, plans and packing lists in your account.">
+    <title>Log in · TravelTogether</title>
+    <link rel="icon" type="image/svg+xml" href="./logo.svg">
+    <link rel="preload" href="./fonts/overpass.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="./login.css?v=e39ad489f8">
+    <script>(function () {
+  window.TP_I18N_VERSION = {"ru": "45b945db4b", "ko": "9fbc0c7b79", "uz": "33340f5e07"};
+  /* Some browsers ship without Uzbek date data and print "2027 M04 10". When that happens,
+     Uzbek dates are built from the English parts with Uzbek month and day names, and
+     numbers use the Uzbek separators (510 000,50). */
+  function uzbekDates() {
+    try { if (/yanvar/i.test(new Intl.DateTimeFormat("uz", { month: "long" }).format(new Date(2027, 0, 15)))) return; } catch (error) { return; }
+    var DTF = Intl.DateTimeFormat, NF = Intl.NumberFormat;
+    var M = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+    var MS = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"];
+    var W = ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"];
+    var WS = ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"];
+    var uz = function (locales) { return /^uz/i.test(String(Array.isArray(locales) ? locales[0] : locales || "")); };
+    function UzDate(locales, options) {
+      if (!uz(locales)) return new DTF(locales, options);
+      var inner = new DTF("en-GB", Object.assign({}, options, { hourCycle: "h23" }));
+      var opt = inner.resolvedOptions();
+      var word = function (part, date) {
+        if (part.type === "month" && !/numeric|2-digit/.test(opt.month)) return Object.assign({}, part, { value: (opt.month === "long" ? M : MS)[date.getMonth()] });
+        if (part.type === "weekday") return Object.assign({}, part, { value: (opt.weekday === "long" ? W : WS)[date.getDay()] });
+        return part;
+      };
+      var join = function (parts) {
+        var out = "";
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i], next = parts[i + 2];
+          if (p.type === "day" && parts[i + 1] && parts[i + 1].type === "literal" && next && next.type === "month" && isNaN(next.value)) { out += p.value + "-" + next.value; i += 2; continue; }
+          out += p.value;
+        }
+        return out;
+      };
+      var self = Object.create(UzDate.prototype);
+      self.formatToParts = function (date) { date = new Date(date === undefined ? Date.now() : date); return inner.formatToParts(date).map(function (p) { return word(p, date); }); };
+      self.format = function (date) { return join(self.formatToParts(date)); };
+      self.formatRangeToParts = function (a, b) { var A = new Date(a), B = new Date(b); return inner.formatRangeToParts(A, B).map(function (p) { return word(p, p.source === "endRange" ? B : A); }); };
+      self.formatRange = function (a, b) { return join(self.formatRangeToParts(a, b)); };
+      self.resolvedOptions = function () { return Object.assign({}, opt, { locale: "uz" }); };
+      return self;
+    }
+    UzDate.supportedLocalesOf = DTF.supportedLocalesOf;
+    function UzNumber(locales, options) { return new NF(uz(locales) ? "ru" : locales, options); }
+    UzNumber.supportedLocalesOf = NF.supportedLocalesOf;
+    Intl.DateTimeFormat = UzDate;
+    Intl.NumberFormat = UzNumber;
+  }
+  var theme = null;
+  try { theme = window.localStorage.getItem("tp:theme"); } catch (error) {}
+  if (theme !== "light" && theme !== "dark") {
+    theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+  var lang = null;
+  try { lang = window.localStorage.getItem("tp:lang"); } catch (error) {}
+  if (lang === "ru" || lang === "ko" || lang === "uz") {
+    document.documentElement.setAttribute("data-lang", lang);
+    if (lang === "uz") uzbekDates();
+    document.documentElement.setAttribute("lang", lang === "uz" ? "uz-Latn" : lang);
+    var dict = document.createElement("script");
+    dict.src = "./i18n/" + lang + ".js?v=" + (window.TP_I18N_VERSION || {})[lang];
+    dict.async = true;
+    document.head.appendChild(dict);
+  }
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#060b18" : "#f8fafc");
+})();</script>
+    <script type="speculationrules">{"prefetch": [{"source": "document", "where": {"selector_matches": ".primary-nav a, .footer-links a, .header-cta, .brand"}, "eagerness": "moderate"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.6l7 2.6L12.8 21 21 3z"/><path d="M10 13.2 21 3"/></svg></span><span>TravelTogether</span></a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="./index.html">Explore</a>
+          <a href="./itinerary.html">Itinerary</a>
+          <a href="./budget.html">Budget</a>
+          <a href="./packing.html">Packing</a>
+        </nav>
+        <div class="account" id="account" hidden></div>
+        <details class="lang-menu" id="lang-menu">
+          <summary class="lang-button" aria-label="Language" title="Language">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+            <span class="lang-current" translate="no">EN</span>
+          </summary>
+          <div class="lang-list" role="group" aria-label="Language"></div>
+        </details>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        </button>
+        <a class="header-cta" href="./index.html#trip-form" data-i18n="header: Plan a trip">Plan a trip</a>
+      </div>
+    </header>
+    <main id="main" class="page-shell" tabindex="-1">
+      <div class="login-wrap">
+        <section class="login-card" id="login-card" aria-labelledby="login-title" hidden>
+          <h1 id="login-title">Welcome back</h1>
+          <p class="login-lede" id="login-lede">Log in to see your trips, plans and packing lists on any device.</p>
+          <div class="seg login-tabs" role="group" aria-label="Choose">
+            <button type="button" class="seg-button" data-mode="login" aria-pressed="true">Log in</button>
+            <button type="button" class="seg-button" data-mode="signup" aria-pressed="false">Create account</button>
+          </div>
+          <p class="login-message" id="login-message" role="alert" hidden></p>
+          <form id="login-form" novalidate>
+            <div class="field" id="name-field" hidden>
+              <label for="login-name">Your name</label>
+              <input id="login-name" autocomplete="name" maxlength="60" aria-describedby="login-name-error">
+              <p class="field-error" id="login-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" type="email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="login-email-error">
+              <p class="field-error" id="login-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" autocomplete="current-password" maxlength="72" aria-describedby="login-password-hint login-password-error">
+              <p class="hint" id="login-password-hint">At least 6 characters.</p>
+              <p class="field-error" id="login-password-error" hidden></p>
+            </div>
+            <button class="button button-primary login-submit" type="submit" id="login-submit">Log in</button>
+          </form>
+          <p class="login-foot">Your trips made before logging in are added to your account.</p>
+        </section>
+
+        <section class="login-card" id="login-done" aria-labelledby="done-title" hidden>
+          <span class="login-avatar" id="done-avatar" aria-hidden="true"></span>
+          <h1 id="done-title">You're logged in</h1>
+          <p class="login-lede" id="done-text"></p>
+          <div class="login-actions">
+            <a class="button button-primary" href="./index.html">Go to Explore</a>
+            <button class="button button-secondary" type="button" id="done-logout">Log out</button>
+          </div>
+        </section>
+
+        <section class="login-card" id="login-off" aria-labelledby="off-title" hidden>
+          <h1 id="off-title">Accounts are not switched on yet</h1>
+          <p class="login-lede">This copy of TravelTogether isn't connected to a database, so everything you plan is saved in this browser only. It all still works.</p>
+          <div class="login-actions"><a class="button button-primary" href="./index.html">Go to Explore</a></div>
+        </section>
+      </div>
+    </main>
+    <div id="live" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="./index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.6l7 2.6L12.8 21 21 3z"/><path d="M10 13.2 21 3"/></svg></span><span>TravelTogether</span></a>
+          <p>Plan a group trip in one place: where you are going, what you do each day, what it costs and what to pack.</p>
+          <p class="footer-save"><span aria-hidden="true"></span>Logged in, your plans sync to your account. Otherwise they stay in this browser.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <div>
+            <h2>Plan</h2>
+            <ul>
+              <li><a href="./index.html">Explore</a></li>
+              <li><a href="./itinerary.html">Itinerary</a></li>
+              <li><a href="./budget.html">Budget</a></li>
+              <li><a href="./packing.html">Packing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Account</h2>
+            <ul>
+              <li><a href="./login.html">Log in</a></li>
+              <li><a href="./login.html?mode=signup">Create an account</a></li>
+              <li><a href="./admin.html">Destination admin</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>About</h2>
+            <ul>
+              <li><a href="./privacy.html">Privacy Policy</a></li>
+              <li><a href="./terms.html">Terms of Use</a></li>
+              <li><a href="https://github.com/muso081/Travel">Source code on GitHub</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 TravelTogether. A Web Programming team project at Gachon University.</p>
+        <p class="footer-legal"><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="#main">Back to top</a></p>
+      </div>
+    </footer>
+    <script src="./login.js?v=963f856541"></script>
+  </body>
+</html>

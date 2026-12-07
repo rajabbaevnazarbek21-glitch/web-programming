@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0b0b22">
+    <meta name="description" content="Browse destinations with sample daily costs, then create the trip your itinerary, budget and packing list will share.">
+    <title>Explore destinations · TravelTogether</title>
+    <link rel="icon" type="image/svg+xml" href="./logo.svg">
+    <link rel="preload" href="./fonts/overpass.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="./destinations.css?v=c62054afd0">
+    <script>(function () {
+  window.TP_I18N_VERSION = {"ru": "45b945db4b", "ko": "9fbc0c7b79", "uz": "33340f5e07"};
+  /* Some browsers ship without Uzbek date data and print "2027 M04 10". When that happens,
+     Uzbek dates are built from the English parts with Uzbek month and day names, and
+     numbers use the Uzbek separators (510 000,50). */
+  function uzbekDates() {
+    try { if (/yanvar/i.test(new Intl.DateTimeFormat("uz", { month: "long" }).format(new Date(2027, 0, 15)))) return; } catch (error) { return; }
+    var DTF = Intl.DateTimeFormat, NF = Intl.NumberFormat;
+    var M = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+    var MS = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"];
+    var W = ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"];
+    var WS = ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"];
+    var uz = function (locales) { return /^uz/i.test(String(Array.isArray(locales) ? locales[0] : locales || "")); };
+    function UzDate(locales, options) {
+      if (!uz(locales)) return new DTF(locales, options);
+      var inner = new DTF("en-GB", Object.assign({}, options, { hourCycle: "h23" }));
+      var opt = inner.resolvedOptions();
+      var word = function (part, date) {
+        if (part.type === "month" && !/numeric|2-digit/.test(opt.month)) return Object.assign({}, part, { value: (opt.month === "long" ? M : MS)[date.getMonth()] });
+        if (part.type === "weekday") return Object.assign({}, part, { value: (opt.weekday === "long" ? W : WS)[date.getDay()] });
+        return part;
+      };
+      var join = function (parts) {
+        var out = "";
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i], next = parts[i + 2];
+          if (p.type === "day" && parts[i + 1] && parts[i + 1].type === "literal" && next && next.type === "month" && isNaN(next.value)) { out += p.value + "-" + next.value; i += 2; continue; }
+          out += p.value;
+        }
+        return out;
+      };
+      var self = Object.create(UzDate.prototype);
+      self.formatToParts = function (date) { date = new Date(date === undefined ? Date.now() : date); return inner.formatToParts(date).map(function (p) { return word(p, date); }); };
+      self.format = function (date) { return join(self.formatToParts(date)); };
+      self.formatRangeToParts = function (a, b) { var A = new Date(a), B = new Date(b); return inner.formatRangeToParts(A, B).map(function (p) { return word(p, p.source === "endRange" ? B : A); }); };
+      self.formatRange = function (a, b) { return join(self.formatRangeToParts(a, b)); };
+      self.resolvedOptions = function () { return Object.assign({}, opt, { locale: "uz" }); };
+      return self;
+    }
+    UzDate.supportedLocalesOf = DTF.supportedLocalesOf;
+    function UzNumber(locales, options) { return new NF(uz(locales) ? "ru" : locales, options); }
+    UzNumber.supportedLocalesOf = NF.supportedLocalesOf;
+    Intl.DateTimeFormat = UzDate;
+    Intl.NumberFormat = UzNumber;
+  }
+  var theme = null;
+  try { theme = window.localStorage.getItem("tp:theme"); } catch (error) {}
+  if (theme !== "light" && theme !== "dark") {
+    theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+  var lang = null;
+  try { lang = window.localStorage.getItem("tp:lang"); } catch (error) {}
+  if (lang === "ru" || lang === "ko" || lang === "uz") {
+    document.documentElement.setAttribute("data-lang", lang);
+    if (lang === "uz") uzbekDates();
+    document.documentElement.setAttribute("lang", lang === "uz" ? "uz-Latn" : lang);
+    var dict = document.createElement("script");
+    dict.src = "./i18n/" + lang + ".js?v=" + (window.TP_I18N_VERSION || {})[lang];
+    dict.async = true;
+    document.head.appendChild(dict);
+  }
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#060b18" : "#f8fafc");
+})();</script>
+    <script type="speculationrules">{"prefetch": [{"source": "document", "where": {"selector_matches": ".primary-nav a, .footer-links a, .header-cta, .brand"}, "eagerness": "moderate"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.6l7 2.6L12.8 21 21 3z"/><path d="M10 13.2 21 3"/></svg></span><span>TravelTogether</span></a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="./index.html" aria-current="page">Explore</a>
+          <a href="./itinerary.html">Itinerary</a>
+          <a href="./budget.html">Budget</a>
+          <a href="./packing.html">Packing</a>
+        </nav>
+        <div class="account" id="account" hidden></div>
+        <details class="lang-menu" id="lang-menu">
+          <summary class="lang-button" aria-label="Language" title="Language">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+            <span class="lang-current" translate="no">EN</span>
+          </summary>
+          <div class="lang-list" role="group" aria-label="Language"></div>
+        </details>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        </button>
+        <a class="header-cta" href="./index.html#trip-form" data-i18n="header: Plan a trip">Plan a trip</a>
+      </div>
+    </header>
+    <main id="main" class="page-shell" tabindex="-1">
+      <div class="notice" id="notice" hidden>
+        <p class="notice-text"></p>
+        <button class="icon-button" id="notice-close" type="button" aria-label="Dismiss message"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </div>
+
+      <noscript>
+        <p class="notice" data-kind="warning"><span class="notice-text">TravelTogether needs JavaScript to browse destinations and save trips. Please turn it on and reload.</span></p>
+      </noscript>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-photo" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <h1 id="hero-title">Where are we going?</h1>
+          <p class="lede">Pick a place and set the dates. Your group gets one plan: what you do each day, what it costs, and what to pack.</p>
+          <form class="hero-search" id="hero-search" role="search" aria-label="Find a destination">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+            <input id="hero-q" type="search" aria-label="Search places, countries or activities" placeholder="City, country or activity" autocomplete="off"
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hero-suggest" aria-haspopup="listbox">
+            <button class="button button-primary" type="submit">Find</button>
+            <div class="suggest" id="hero-suggest" role="listbox" aria-label="Suggestions" hidden></div>
+            <p class="visually-hidden" id="suggest-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="hero-picks" id="hero-picks">
+            <p id="picks-label">Popular</p>
+            <ul aria-labelledby="picks-label">
+              <li><button class="hero-pick" type="button" data-pick="tokyo">Tokyo</button></li>
+              <li><button class="hero-pick" type="button" data-pick="lisbon">Lisbon</button></li>
+              <li><button class="hero-pick" type="button" data-pick="bali">Bali</button></li>
+              <li><button class="hero-pick" type="button" data-pick="santorini">Santorini</button></li>
+              <li><button class="hero-pick" type="button" data-pick="cape-town">Cape Town</button></li>
+            </ul>
+          </div>
+        </div>
+        <div id="active-trip"></div>
+      </section>
+
+      <section class="section" id="destinations" aria-labelledby="destinations-title">
+        <div class="section-head">
+          <h2 id="destinations-title" tabindex="-1">All destinations</h2>
+          <p class="lede" id="dest-lede">Places to start from. Sample daily costs are rounded, illustrative figures in each place's own currency, not live prices.</p>
+        </div>
+
+        <form class="filters panel" id="filters" role="search" aria-label="Filter destinations">
+          <div class="filter-row">
+            <div class="field">
+              <label for="search">Search</label>
+              <input id="search" type="search" placeholder="City, country or activity" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="region">Region</label>
+              <select id="region"><option value="all">All regions</option></select>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Activity</legend>
+            <div class="choice-group" id="activity-group"></div>
+          </fieldset>
+          <div class="results-bar">
+            <p id="results-count" role="status"></p>
+            <div class="results-tools">
+              <button class="saved-toggle" type="button" id="saved-only" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>Saved <span id="saved-count">0</span></button>
+              <button class="button button-secondary button-small" type="button" id="surprise">Surprise me</button>
+              <button class="button button-text button-small" type="button" id="clear-filters" hidden>Clear filters</button>
+            </div>
+          </div>
+        </form>
+
+        <ul class="dest-grid" id="dest-grid" role="list" aria-label="Destinations"></ul>
+        <div class="empty-state" id="dest-empty" hidden>
+          <strong>No destinations match</strong>
+          <span id="dest-empty-text">Try a different word, or clear the filters.</span>
+          <button class="button button-secondary" type="button" id="dest-empty-clear">Clear filters</button>
+        </div>
+      </section>
+
+      <section class="section" id="trips" aria-labelledby="trips-title">
+        <div class="section-head">
+          <h2 id="trips-title" tabindex="-1">Your trips</h2>
+          <p class="lede">Create a trip once and the Itinerary, Budget and Packing pages all use it.</p>
+        </div>
+
+        <div class="content-grid">
+          <div class="panel" id="trip-panel">
+            <div class="panel-head">
+              <div>
+                <h3 id="form-title" tabindex="-1">Create a trip</h3>
+                <p id="form-sub">Start from a destination above, or type your own.</p>
+              </div>
+            </div>
+
+            <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+              <p id="form-success-text"></p>
+              <div class="form-success-links" id="form-success-links">
+                <a href="./itinerary.html">Plan the itinerary</a>
+                <a href="./budget.html">Set a budget</a>
+                <a href="./packing.html">Start packing</a>
+                <button class="button button-secondary button-small" type="button" id="make-active" hidden>Make this the active trip</button>
+              </div>
+            </div>
+
+            <form id="trip-form" novalidate autocomplete="off" aria-labelledby="form-title">
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+
+              <div class="field">
+                <label for="trip-title">Trip name <span class="req" aria-hidden="true">*</span></label>
+                <input id="trip-title" name="title" type="text" maxlength="80" required aria-describedby="trip-title-error">
+                <p class="field-error" id="trip-title-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="trip-destination">Destination <span class="req" aria-hidden="true">*</span></label>
+                <input id="trip-destination" name="destination" type="text" maxlength="100" required list="destination-options" aria-describedby="trip-destination-hint trip-destination-error">
+                <datalist id="destination-options"></datalist>
+                <p class="field-hint" id="trip-destination-hint">Pick a suggestion or type any place.</p>
+                <p class="field-error" id="trip-destination-error" role="alert" hidden></p>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="trip-start">Start date <span class="req" aria-hidden="true">*</span></label>
+                  <input id="trip-start" name="startDate" type="date" min="1900-01-01" max="2100-12-31" required aria-describedby="trip-start-error">
+                  <p class="field-error" id="trip-start-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="trip-end">End date <span class="req" aria-hidden="true">*</span></label>
+                  <input id="trip-end" name="endDate" type="date" min="1900-01-01" max="2100-12-31" required aria-describedby="trip-end-hint trip-end-error">
+                  <p class="field-hint" id="trip-end-hint">Up to 90 days.</p>
+                  <p class="field-error" id="trip-end-error" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="trip-travelers">Travelers <span class="req" aria-hidden="true">*</span></label>
+                  <input id="trip-travelers" name="travelers" type="number" inputmode="numeric" min="1" max="20" step="1" value="2" required aria-describedby="trip-travelers-error">
+                  <p class="field-error" id="trip-travelers-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="trip-currency">Budget currency <span class="req" aria-hidden="true">*</span></label>
+                  <select id="trip-currency" name="currency" aria-describedby="trip-currency-hint trip-currency-error"></select>
+                  <p class="field-hint" id="trip-currency-hint">Choose carefully: it can't change once the trip is saved.</p>
+                  <p class="field-error" id="trip-currency-error" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <p class="estimate" id="estimate" hidden></p>
+
+              <div class="form-actions">
+                <button class="button button-primary" id="save-trip" type="submit">Save trip</button>
+                <button class="button button-secondary" id="reset-form" type="button">Clear form</button>
+              </div>
+              <p class="required-note"><span class="req" aria-hidden="true">*</span> Required</p>
+            </form>
+          </div>
+
+          <div class="stack">
+            <section class="panel" id="saved-trips" aria-labelledby="saved-title">
+              <div class="panel-head">
+                <h3 id="saved-title" tabindex="-1">Saved trips <span class="count-badge" id="trip-count">0</span></h3>
+              </div>
+              <ul class="trip-list" id="trip-list" role="list"></ul>
+              <div class="empty-state" id="trip-empty">
+                <strong>No saved trips yet</strong>
+                <span>Fill in the form to create your first one.</span>
+              </div>
+            </section>
+            <p class="storage-note">Trips are kept in this browser only. Clearing site data removes them.</p>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="dialog dialog-wide" id="detail-dialog" aria-labelledby="detail-title">
+        <div class="detail">
+          <div class="detail-scene" id="detail-scene"></div>
+          <a class="photo-credit" id="detail-credit" href="https://en.wikipedia.org/" target="_blank" rel="noopener" hidden>Photo: Wikipedia</a>
+          <button class="icon-button detail-close" id="detail-close" type="button" aria-label="Close details"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+          <div class="detail-body">
+            <header>
+              <h2 id="detail-title"></h2>
+              <p class="muted" id="detail-sub"></p>
+            </header>
+            <div class="detail-layout">
+            <div class="detail-main">
+            <p id="detail-blurb"></p>
+            <div class="detail-columns">
+              <section aria-labelledby="detail-hl-title">
+                <h3 id="detail-hl-title">Highlights</h3>
+                <ul class="check-list" id="detail-highlights" role="list"></ul>
+              </section>
+              <section aria-labelledby="detail-facts-title">
+                <h3 id="detail-facts-title">Good to know</h3>
+                <dl class="facts" id="detail-facts"></dl>
+              </section>
+            </div>
+            <section aria-labelledby="detail-cost-title">
+              <h3 id="detail-cost-title">Sample daily costs</h3>
+              <p class="muted" id="detail-cost-note"></p>
+              <table class="cost-table">
+                <caption class="visually-hidden" id="detail-cost-caption"></caption>
+                <thead><tr><th scope="col">Per person, per day</th><th scope="col">Sample amount</th></tr></thead>
+                <tbody id="detail-cost-rows"></tbody>
+                <tfoot><tr><th scope="row">Estimated total</th><td id="detail-cost-total"></td></tr></tfoot>
+              </table>
+            </section>
+            </div>
+            <aside class="price-box" aria-labelledby="price-title">
+              <p class="price-kicker" id="price-title">Plans from</p>
+              <div class="price-main">
+                <p class="price-amount"><span id="price-from"></span> <small>per person</small></p>
+                <p class="price-note" id="price-note"></p>
+                <ul class="price-includes" id="price-includes" role="list"></ul>
+                <button class="button button-primary price-cta" id="plans-open" type="button" aria-expanded="false" aria-controls="detail-plans">Other plans</button>
+              </div>
+            </aside>
+            </div>
+            <section class="plans" id="detail-plans" aria-labelledby="plans-title" hidden>
+              <div class="plans-head">
+                <h3 id="plans-title" tabindex="-1">Choose a plan</h3>
+                <p class="muted">Cheapest first. Sample prices for planning, not live fares. Choosing a plan creates the trip with its itinerary and budget filled in.</p>
+              </div>
+              <ol class="plan-list" id="plan-list" aria-label="Plans, cheapest first"></ol>
+              <form class="plan-book" id="plan-book" novalidate hidden aria-labelledby="book-title">
+                <h4 id="book-title" tabindex="-1"></h4>
+                <p class="muted" id="book-summary"></p>
+                <div class="book-fields">
+                  <div class="field">
+                    <label for="book-start">Start date</label>
+                    <input id="book-start" name="start" type="date" required aria-describedby="book-start-error">
+                    <p class="field-error" id="book-start-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label for="book-travelers">Travelers</label>
+                    <input id="book-travelers" name="travelers" type="number" min="1" max="20" step="1" inputmode="numeric" required aria-describedby="book-travelers-error">
+                    <p class="field-error" id="book-travelers-error" hidden></p>
+                  </div>
+                </div>
+                <p class="book-total" id="book-total" aria-live="polite"></p>
+                <div class="book-actions">
+                  <button class="button button-secondary" type="button" id="book-back">Back to plans</button>
+                  <button class="button button-primary" type="submit" id="book-create">Create my trip</button>
+                </div>
+              </form>
+              <div class="plan-done" id="plan-done" hidden>
+                <h4 id="done-title" tabindex="-1"></h4>
+                <p id="done-text"></p>
+                <div class="done-links">
+                  <a class="button button-primary" href="./itinerary.html">Open itinerary</a>
+                  <a class="button button-secondary" href="./budget.html">Open budget</a>
+                  <a class="button button-secondary" href="./packing.html">Packing list</a>
+                </div>
+              </div>
+            </section>
+            <div class="dialog-actions">
+              <button class="button button-secondary" type="button" id="detail-dismiss">Close</button>
+              <button class="button button-secondary" type="button" id="detail-plan">Plan a trip</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </main>
+    <div id="live" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="./index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.6l7 2.6L12.8 21 21 3z"/><path d="M10 13.2 21 3"/></svg></span><span>TravelTogether</span></a>
+          <p>Plan a group trip in one place: where you are going, what you do each day, what it costs and what to pack.</p>
+          <p class="footer-save"><span aria-hidden="true"></span>Logged in, your plans sync to your account. Otherwise they stay in this browser.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <div>
+            <h2>Plan</h2>
+            <ul>
+              <li><a href="./index.html">Explore</a></li>
+              <li><a href="./itinerary.html">Itinerary</a></li>
+              <li><a href="./budget.html">Budget</a></li>
+              <li><a href="./packing.html">Packing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Account</h2>
+            <ul>
+              <li><a href="./login.html">Log in</a></li>
+              <li><a href="./login.html?mode=signup">Create an account</a></li>
+              <li><a href="./admin.html">Destination admin</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>About</h2>
+            <ul>
+              <li><a href="./privacy.html">Privacy Policy</a></li>
+              <li><a href="./terms.html">Terms of Use</a></li>
+              <li><a href="https://github.com/muso081/Travel">Source code on GitHub</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 TravelTogether. A Web Programming team project at Gachon University.</p>
+        <p class="footer-legal"><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="#main">Back to top</a></p>
+      </div>
+    </footer>
+    <script src="./destinations.js?v=ecffdb1899"></script>
+  </body>
+</html>
