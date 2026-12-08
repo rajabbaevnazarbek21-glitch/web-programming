@@ -1,0 +1,16 @@
+{
+  "name": "nazarbek-node-lab",
+  "version": "1.0.0",
+  "description": "Week 14_2 homework: a simple Node.js server with the http module, dotenv and fs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["node", "http", "dotenv", "fs"],
+  "author": "Rajabbaev Nazarbek",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}

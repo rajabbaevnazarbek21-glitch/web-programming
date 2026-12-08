@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Aziza Karimova",
+    "scores": [
+      95,
+      91,
+      88,
+      97
+    ],
+    "average": 92.8,
+    "grade": "A"
+  },
+  {
+    "name": "Bekzod Tursunov",
+    "scores": [
+      84,
+      79,
+      88,
+      81
+    ],
+    "average": 83,
+    "grade": "B"
+  },
+  {
+    "name": "Dilshod Rahimov",
+    "scores": [
+      72,
+      68,
+      75,
+      70
+    ],
+    "average": 71.3,
+    "grade": "C"
+  },
+  {
+    "name": "Malika Yusupova",
+    "scores": [
+      61,
+      66,
+      58,
+      63
+    ],
+    "average": 62,
+    "grade": "D"
+  },
+  {
+    "name": "Sardor Aliyev",
+    "scores": [
+      45,
+      52,
+      60,
+      49
+    ],
+    "average": 51.5,
+    "grade": "F"
+  }
+]

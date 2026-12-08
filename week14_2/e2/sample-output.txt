@@ -1,0 +1,3 @@
+module.exports = {...} -> { add: [Function: add], multiply: [Function: multiply] } add(2, 3) = 5
+exports.add = ...       -> { add: [Function (anonymous)], multiply: [Function (anonymous)] } add(2, 3) = 5
+exports = {...}         -> {} add is undefined

@@ -1,0 +1,17 @@
+{
+  "name": "nazarbek-portfolio-contact-server",
+  "version": "1.0.0",
+  "description": "Contact form server for my React portfolio: Node http module, saves messages with fs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Rajabbaev Nazarbek",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}

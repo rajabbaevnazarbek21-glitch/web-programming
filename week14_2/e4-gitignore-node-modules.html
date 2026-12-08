@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14_2 | E4 · Why node_modules Stays Out of Git | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:960px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+:root{--bg:#f2f8ef;--card:#ffffff;--text:#16241a;--muted:#5b6f60;--p:#2f6f3e;--a:#4f9a3f;--soft:#e4f3de;--line:#c5e3ba}
+@media(prefers-color-scheme:dark){:root{--bg:#07110a;--card:#0d1a11;--text:#d9f2dc;--muted:#8fb596;--p:#7fd36b;--a:#3f8f35;--soft:#12301a;--line:#24502d}}
+body{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--p) 22%,transparent) 1px,transparent 0) 0 0/22px 22px,linear-gradient(160deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 80%,#dbeafe) 100%);background-attachment:fixed;min-height:100vh}
+.top{background:#0c1a10;color:#b9f6ca;font-family:ui-monospace,Consolas,monospace;border-bottom:3px solid #4f9a3f}
+.top b::before{content:"▶ node ";color:#7fd36b}
+.top span{color:#8fd19e}
+.wrap{border:2px solid var(--line);border-top:6px solid var(--a);box-shadow:0 18px 40px -18px rgba(20,60,30,.35)}
+h1{font-family:ui-monospace,Consolas,monospace;letter-spacing:-.5px}
+h1::before{content:"> ";color:var(--a)}
+footer{font-family:ui-monospace,monospace}
+
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.8rem;overflow:auto;white-space:pre;line-height:1.5}
+.sec{margin:22px 0 10px;color:var(--p);font-size:1.15rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{background:transparent;color:var(--p);border:2px solid var(--line);margin:0;padding:5px 12px;font-size:.82rem;font-family:ui-monospace,monospace}
+.tabs button.on{background:var(--p);border-color:var(--p);color:#fff}
+.steps-list{list-style:none;counter-reset:s}
+.steps-list li{counter-increment:s;justify-content:flex-start;gap:10px}
+.steps-list li::before{content:counter(s);font-weight:800;color:#fff;background:var(--p);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex:none;font-size:.8rem}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.num{border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.num b{display:block;font-size:1.6rem;color:var(--p);font-family:ui-monospace,monospace}
+.num small{color:var(--muted)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:720px){.why{grid-template-columns:1fr}}
+.why div{border-left:6px solid var(--a);background:var(--soft);border-radius:0 14px 14px 0;padding:12px}
+.why h3{font-size:1rem;color:var(--p);margin-bottom:4px}
+.quiz li{flex-wrap:wrap;gap:8px}
+.quiz code{font-size:.95em}
+.quiz .choice button{margin:0 0 0 6px;padding:4px 12px;font-size:.8rem}
+.verdict{flex-basis:100%;font-size:.85rem}
+.verdict.right{color:#15803d}.verdict.wrong{color:#dc2626}
+.score{font-weight:800;color:var(--p)}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_2</span></div>
+<div class="wrap">
+<h1>E4 · Why node_modules Stays Out of Git</h1>
+<p class="lead"><code>node_modules</code> holds the packages that <code>npm install</code> downloads. You never commit it: it can be rebuilt at any time, it is huge, and part of it only works on the computer that installed it. Below are real numbers I measured, then a quick quiz.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const GITIGNORES = {"node-lab/.gitignore": "# installed packages: rebuilt with \"npm install\" from package.json + package-lock.json\nnode_modules/\n\n# local settings and secrets\n.env\n", "portfolio-server/.gitignore": "node_modules/\n.env\n# saved messages contain visitors' emails: keep them out of Git\nmessages.json\n"};
+
+function CodeViewer({ files }) {
+  const names = Object.keys(files);
+  const [open, setOpen] = useState(names[0]);
+  return (
+    <div>
+      <div className="tabs" role="tablist">
+        {names.map(n => <button key={n} type="button" role="tab" aria-selected={n === open} className={n === open ? "on" : ""} onClick={() => setOpen(n)}>{n}</button>)}
+      </div>
+      <pre>{files[open]}</pre>
+    </div>
+  );
+}
+
+// measured on the computer that built this page (Linux, Node 22)
+const MEASURED = [
+  ["39,923", "files in one tools node_modules folder (507 packages, 951 MB)"],
+  ["24 MB", "TypeScript alone: 140 files"],
+  ["7.2 MB", "react-dom 19 (43 files); React itself adds 27 more"],
+  ["11 MB", "@esbuild/linux-x64: a Linux-only program inside node_modules"],
+];
+
+const ITEMS = [
+  { file: "package.json", keep: true, why: "It lists the packages and scripts. npm install reads it." },
+  { file: "package-lock.json", keep: true, why: "It pins the exact versions, so everyone installs the same ones (npm ci uses it)." },
+  { file: "node_modules/", keep: false, why: "Rebuilt from package.json + package-lock.json with npm install. Huge, and partly OS-specific." },
+  { file: ".env", keep: false, why: "Local settings and secrets (passwords, keys). Never in Git." },
+  { file: ".env.example", keep: true, why: "Shows which settings exist, with safe example values and no secrets." },
+  { file: "server.js", keep: true, why: "Your own code: this is what Git is for." },
+  { file: "messages.json", keep: false, why: "Visitors' names and emails from my contact server: private data." },
+  { file: ".DS_Store / Thumbs.db", keep: false, why: "Junk files that macOS / Windows create by themselves." },
+];
+
+function Quiz() {
+  const [answers, setAnswers] = useState({});
+  const answered = Object.keys(answers).length;
+  const right = ITEMS.filter(it => answers[it.file] === it.keep).length;
+  return (
+    <>
+      <ul className="quiz">
+        {ITEMS.map(it => {
+          const a = answers[it.file];
+          return (
+            <li key={it.file}>
+              <code>{it.file}</code>
+              <span className="choice">
+                <button type="button" className={a === true ? "" : "secondary"} onClick={() => setAnswers(p => ({ ...p, [it.file]: true }))}>Commit</button>
+                <button type="button" className={a === false ? "" : "secondary"} onClick={() => setAnswers(p => ({ ...p, [it.file]: false }))}>Ignore</button>
+              </span>
+              {a !== undefined && (
+                <span className={"verdict " + (a === it.keep ? "right" : "wrong")}>
+                  {a === it.keep ? "✔ Right: " : "✘ Not quite, " + (it.keep ? "commit it: " : "ignore it: ")}{it.why}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="score" aria-live="polite">Score: {right} / {ITEMS.length}{answered === ITEMS.length ? (right === ITEMS.length ? " 🎉 perfect!" : " (try the red ones again)") : ""}</p>
+      <button type="button" className="secondary" onClick={() => setAnswers({})}>Reset quiz</button>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <h2 className="sec">Real numbers</h2>
+      <div className="nums">{MEASURED.map(([n, t]) => <div className="num" key={t}><b>{n}</b><small>{t}</small></div>)}</div>
+
+      <h2 className="sec">Three reasons</h2>
+      <div className="why">
+        <div><h3>♻ It can be rebuilt</h3><p><code>package.json</code> + <code>package-lock.json</code> describe it exactly. After cloning, run <code>npm install</code> (or <code>npm ci</code>) and it comes back.</p></div>
+        <div><h3>🐘 It is huge</h3><p>Tens of thousands of small files make every clone, push and diff slow, and they bury your real changes.</p></div>
+        <div><h3>💻 It depends on the computer</h3><p>Some packages download a program for <i>your</i> system, like <code>@esbuild/linux-x64</code>. Copied to Windows, it would not run.</p></div>
+      </div>
+
+      <h2 className="sec">Quiz: commit or ignore?</h2>
+      <Quiz />
+
+      <h2 className="sec">My .gitignore files</h2>
+      <CodeViewer files={GITIGNORES} />
+
+      <h2 className="sec">Fresh clone? Get node_modules back</h2>
+      <pre>{`$ git clone https://github.com/rajabbaevnazarbek21-glitch/web-programming
+$ cd web-programming/week14_2/node-lab
+$ npm install        # reads package.json + package-lock.json, recreates node_modules/
+$ npm start`}</pre>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

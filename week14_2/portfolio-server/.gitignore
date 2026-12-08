@@ -1,0 +1,4 @@
+node_modules/
+.env
+# saved messages contain visitors' emails: keep them out of Git
+messages.json

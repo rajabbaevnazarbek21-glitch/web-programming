@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14_2 · Practice | Practice · Student Grade Calculator | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="grade-calculator/gradeLogic.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:1040px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+:root{--bg:#f2f8ef;--card:#ffffff;--text:#16241a;--muted:#5b6f60;--p:#2f6f3e;--a:#4f9a3f;--soft:#e4f3de;--line:#c5e3ba}
+@media(prefers-color-scheme:dark){:root{--bg:#07110a;--card:#0d1a11;--text:#d9f2dc;--muted:#8fb596;--p:#7fd36b;--a:#3f8f35;--soft:#12301a;--line:#24502d}}
+body{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--p) 22%,transparent) 1px,transparent 0) 0 0/22px 22px,linear-gradient(160deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 80%,#dbeafe) 100%);background-attachment:fixed;min-height:100vh}
+.top{background:#0c1a10;color:#b9f6ca;font-family:ui-monospace,Consolas,monospace;border-bottom:3px solid #4f9a3f}
+.top b::before{content:"▶ node ";color:#7fd36b}
+.top span{color:#8fd19e}
+.wrap{border:2px solid var(--line);border-top:6px solid var(--a);box-shadow:0 18px 40px -18px rgba(20,60,30,.35)}
+h1{font-family:ui-monospace,Consolas,monospace;letter-spacing:-.5px}
+h1::before{content:"> ";color:var(--a)}
+footer{font-family:ui-monospace,monospace}
+
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.8rem;overflow:auto;white-space:pre;line-height:1.5}
+.sec{margin:22px 0 10px;color:var(--p);font-size:1.15rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{background:transparent;color:var(--p);border:2px solid var(--line);margin:0;padding:5px 12px;font-size:.82rem;font-family:ui-monospace,monospace}
+.tabs button.on{background:var(--p);border-color:var(--p);color:#fff}
+.steps-list{list-style:none;counter-reset:s}
+.steps-list li{counter-increment:s;justify-content:flex-start;gap:10px}
+.steps-list li::before{content:counter(s);font-weight:800;color:#fff;background:var(--p);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex:none;font-size:.8rem}
+
+.calc{display:grid;grid-template-columns:1fr 1.1fr;gap:14px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+textarea{min-height:260px;font-family:ui-monospace,monospace;font-size:.82rem}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.presets button{margin:0;padding:4px 10px;font-size:.78rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--p);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+td.num{text-align:right;font-family:ui-monospace,monospace}
+.badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;font-weight:900;color:#fff}
+.gA{background:#15803d}.gB{background:#4d7c0f}.gC{background:#b45309}.gD{background:#c2410c}.gF{background:#b91c1c}
+.dist{display:flex;gap:6px;margin-top:10px}
+.dist div{flex:1;text-align:center;font-size:.8rem}
+.dist i{display:block;height:8px;border-radius:99px;margin-bottom:4px}
+.err{background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;border-radius:12px;padding:12px;font-family:ui-monospace,monospace;font-size:.85rem}
+.scale{display:flex;gap:6px;flex-wrap:wrap;font-size:.82rem;margin-top:6px}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_2 · Practice</span></div>
+<div class="wrap">
+<h1>Practice · Student Grade Calculator</h1>
+<p class="lead">My command-line tool <code>grades.js</code> reads students from <code>students.json</code>, works out each average and letter grade (A 90+, B 80+, C 70+, D 60+, F below 60), saves <code>grades.json</code> and prints a table. This page runs the <b>same</b> <code>gradeLogic.js</code> in your browser, so you can try it with your own data, including broken data.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const STUDENTS_JSON = "[\n  { \"name\": \"Aziza Karimova\", \"scores\": [95, 91, 88, 97] },\n  { \"name\": \"Bekzod Tursunov\", \"scores\": [84, 79, 88, 81] },\n  { \"name\": \"Dilshod Rahimov\", \"scores\": [72, 68, 75, 70] },\n  { \"name\": \"Malika Yusupova\", \"scores\": [61, 66, 58, 63] },\n  { \"name\": \"Sardor Aliyev\", \"scores\": [45, 52, 60, 49] }\n]\n";
+const FILES = {"grades.js": "// grades.js — reads students.json, works out each average and letter grade,\n// writes the results to grades.json and prints a table.\n//   node grades.js                 (uses students.json next to this file)\n//   node grades.js my-class.json   (any other file)\n// Rajabbaev Nazarbek · 202637334\n\nconst fs = require(\"fs\");\nconst path = require(\"path\");\nconst { computeGrades, formatTable } = require(\"./gradeLogic\");\n\nconst inputFile = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, \"students.json\");\nconst outputFile = path.join(path.dirname(inputFile), \"grades.json\");\n\nfunction readStudents(file) {\n  let text;\n  try {\n    text = fs.readFileSync(file, \"utf8\");\n  } catch (err) {\n    throw new Error(\"Cannot read \" + path.basename(file) + \": \" + (err.code === \"ENOENT\" ? \"the file does not exist.\" : err.message));\n  }\n  try {\n    return JSON.parse(text);\n  } catch (err) {\n    throw new Error(path.basename(file) + \" is not valid JSON (\" + err.message + \").\");\n  }\n}\n\ntry {\n  const results = computeGrades(readStudents(inputFile));\n  fs.writeFileSync(outputFile, JSON.stringify(results, null, 2));\n  console.log(formatTable(results));\n  console.log(\"\\nSaved \" + results.length + \" results to \" + path.basename(outputFile));\n} catch (err) {\n  console.error(\"❌ \" + err.message);   // a clear message instead of a crash with a stack trace\n  process.exitCode = 1;\n}\n", "gradeLogic.js": "// gradeLogic.js — checking, averaging and grading, shared by grades.js (Node) and the web page (browser)\n// Rajabbaev Nazarbek · 202637334\n\n(function (root, factory) {\n  const api = factory();\n  if (typeof module === \"object\" && module.exports) module.exports = api; // Node\n  else root.GradeLogic = api;                                             // browser\n})(typeof self !== \"undefined\" ? self : this, function () {\n  const SCALE = [[90, \"A\"], [80, \"B\"], [70, \"C\"], [60, \"D\"], [0, \"F\"]];\n\n  function letterFor(average) {\n    for (const [min, letter] of SCALE) if (average >= min) return letter;\n    return \"F\";\n  }\n\n  // throws an Error with a clear, human message for the first problem it finds\n  function validateStudents(data) {\n    if (!Array.isArray(data)) throw new Error(\"The file must contain a list [ ... ] of students.\");\n    if (data.length === 0) throw new Error(\"The list is empty: add at least one student.\");\n    data.forEach((s, i) => {\n      const who = \"Student #\" + (i + 1);\n      if (!s || typeof s !== \"object\" || Array.isArray(s)) throw new Error(who + \" must be an object like { \\\"name\\\": ..., \\\"scores\\\": [...] }.\");\n      if (typeof s.name !== \"string\" || s.name.trim() === \"\") throw new Error(who + \" needs a \\\"name\\\".\");\n      if (!Array.isArray(s.scores) || s.scores.length === 0) throw new Error(s.name + \" needs a non-empty \\\"scores\\\" list.\");\n      s.scores.forEach((n, j) => {\n        if (typeof n !== \"number\" || !Number.isFinite(n) || n < 0 || n > 100) {\n          throw new Error(s.name + \": score \" + (j + 1) + \" is \" + JSON.stringify(n) + \", but it must be a number from 0 to 100.\");\n        }\n      });\n    });\n  }\n\n  function computeGrades(students) {\n    validateStudents(students);\n    return students.map(s => {\n      const average = s.scores.reduce((sum, n) => sum + n, 0) / s.scores.length;\n      return {\n        name: s.name.trim(),\n        scores: s.scores,\n        average: Math.round(average * 10) / 10,\n        grade: letterFor(average), // graded on the exact average, not the rounded one\n      };\n    });\n  }\n\n  function summary(results) {\n    const classAverage = results.reduce((sum, r) => sum + r.average, 0) / results.length;\n    const counts = { A: 0, B: 0, C: 0, D: 0, F: 0 };\n    results.forEach(r => { counts[r.grade] += 1; });\n    return { classAverage: Math.round(classAverage * 10) / 10, counts };\n  }\n\n  // the table that grades.js prints in the terminal\n  function formatTable(results) {\n    const nameWidth = Math.max(4, ...results.map(r => r.name.length));\n    const scoreText = r => r.scores.join(\", \");\n    const scoreWidth = Math.max(6, ...results.map(r => scoreText(r).length));\n    const line = \"+\" + \"-\".repeat(nameWidth + 2) + \"+\" + \"-\".repeat(scoreWidth + 2) + \"+---------+-------+\";\n    const row = (a, b, c, d) => \"| \" + a.padEnd(nameWidth) + \" | \" + b.padEnd(scoreWidth) + \" | \" + c.padStart(7) + \" | \" + d.padEnd(5) + \" |\";\n    const s = summary(results);\n    return [\n      line,\n      row(\"Name\", \"Scores\", \"Average\", \"Grade\"),\n      line,\n      ...results.map(r => row(r.name, scoreText(r), r.average.toFixed(1), \"  \" + r.grade)),\n      line,\n      \"Class average: \" + s.classAverage.toFixed(1) + \"   \" + Object.entries(s.counts).map(([g, n]) => g + \":\" + n).join(\"  \"),\n    ].join(\"\\n\");\n  }\n\n  return { SCALE, letterFor, validateStudents, computeGrades, summary, formatTable };\n});\n", "students.json": "[\n  { \"name\": \"Aziza Karimova\", \"scores\": [95, 91, 88, 97] },\n  { \"name\": \"Bekzod Tursunov\", \"scores\": [84, 79, 88, 81] },\n  { \"name\": \"Dilshod Rahimov\", \"scores\": [72, 68, 75, 70] },\n  { \"name\": \"Malika Yusupova\", \"scores\": [61, 66, 58, 63] },\n  { \"name\": \"Sardor Aliyev\", \"scores\": [45, 52, 60, 49] }\n]\n"};
+const REAL_RUN = "# Real run on 2026-12-08\n$ node grades.js\n+-----------------+----------------+---------+-------+\n| Name            | Scores         | Average | Grade |\n+-----------------+----------------+---------+-------+\n| Aziza Karimova  | 95, 91, 88, 97 |    92.8 |   A   |\n| Bekzod Tursunov | 84, 79, 88, 81 |    83.0 |   B   |\n| Dilshod Rahimov | 72, 68, 75, 70 |    71.3 |   C   |\n| Malika Yusupova | 61, 66, 58, 63 |    62.0 |   D   |\n| Sardor Aliyev   | 45, 52, 60, 49 |    51.5 |   F   |\n+-----------------+----------------+---------+-------+\nClass average: 72.1   A:1  B:1  C:1  D:1  F:1\n\nSaved 5 results to grades.json\n\n$ node grades.js broken.json\n❌ broken.json is not valid JSON (Expected ',' or '}' after property value in JSON at position 15 (line 2 column 1)).\n";
+
+function CodeViewer({ files }) {
+  const names = Object.keys(files);
+  const [open, setOpen] = useState(names[0]);
+  return (
+    <div>
+      <div className="tabs" role="tablist">
+        {names.map(n => <button key={n} type="button" role="tab" aria-selected={n === open} className={n === open ? "on" : ""} onClick={() => setOpen(n)}>{n}</button>)}
+      </div>
+      <pre>{files[open]}</pre>
+    </div>
+  );
+}
+
+const { computeGrades, formatTable, summary, SCALE } = window.GradeLogic;   // the same file grades.js uses
+const PRESETS = {
+  "Sample class": STUDENTS_JSON,
+  "Add myself": STUDENTS_JSON.trim().replace(/\n\]$/, ',\n  { "name": "Rajabbaev Nazarbek", "scores": [93, 88, 95, 90] }\n]'),
+  "Score 120": '[\n  { "name": "Ali", "scores": [90, 120] }\n]',
+  "Not JSON": '[ { "name": "Vali", "scores": [80, 90] ',
+  "Empty list": "[]",
+};
+
+function App() {
+  const [text, setText] = useState(STUDENTS_JSON);
+
+  let results = null, error = "";
+  try {
+    let data;
+    try { data = JSON.parse(text); } catch (e) { throw new Error("students.json is not valid JSON (" + e.message + ")."); }
+    results = computeGrades(data);
+  } catch (e) {
+    error = e.message;
+  }
+  const info = results ? summary(results) : null;
+
+  return (
+    <>
+      <div className="calc">
+        <section>
+          <label htmlFor="json">students.json</label>
+          <div className="presets">
+            {Object.keys(PRESETS).map(k => <button key={k} type="button" className="secondary" onClick={() => setText(PRESETS[k])}>{k}</button>)}
+          </div>
+          <textarea id="json" value={text} onChange={e => setText(e.target.value)} spellCheck="false" />
+          <div className="scale" aria-label="Grading scale">
+            {SCALE.map(([min, g]) => <span key={g}><span className={"badge g" + g} style={{ width: 22, height: 22, fontSize: ".75rem" }}>{g}</span> {g === "F" ? "below 60" : min + "+"}</span>)}
+          </div>
+        </section>
+        <section aria-live="polite">
+          {error ? (
+            <div className="err" role="alert">❌ {error}<br /><br />grades.js prints this message and stops (no crash, no grades.json written).</div>
+          ) : (
+            <>
+              <table>
+                <thead><tr><th>Name</th><th>Scores</th><th>Avg</th><th>Grade</th></tr></thead>
+                <tbody>
+                  {results.map(r => (
+                    <tr key={r.name}><td>{r.name}</td><td>{r.scores.join(", ")}</td><td className="num">{r.average.toFixed(1)}</td><td><span className={"badge g" + r.grade}>{r.grade}</span></td></tr>
+                  ))}
+                </tbody>
+              </table>
+              <p style={{ marginTop: 8 }}>Class average: <b>{info.classAverage.toFixed(1)}</b></p>
+              <div className="dist">
+                {Object.entries(info.counts).map(([g, n]) => (
+                  <div key={g}><i className={"g" + g} style={{ opacity: n ? 1 : .2 }}></i>{g}: {n}</div>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      </div>
+
+      {results && (
+        <>
+          <h2 className="sec">What <code>node grades.js</code> prints for this data</h2>
+          <pre>{formatTable(results) + "\n\nSaved " + results.length + " results to grades.json"}</pre>
+        </>
+      )}
+
+      <h2 className="sec">The real run on my computer</h2>
+      <pre>{REAL_RUN}</pre>
+
+      <h2 className="sec">Code</h2>
+      <CodeViewer files={FILES} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14_2 | E3 · Listing Files and Their Sizes | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:900px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+:root{--bg:#f2f8ef;--card:#ffffff;--text:#16241a;--muted:#5b6f60;--p:#2f6f3e;--a:#4f9a3f;--soft:#e4f3de;--line:#c5e3ba}
+@media(prefers-color-scheme:dark){:root{--bg:#07110a;--card:#0d1a11;--text:#d9f2dc;--muted:#8fb596;--p:#7fd36b;--a:#3f8f35;--soft:#12301a;--line:#24502d}}
+body{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--p) 22%,transparent) 1px,transparent 0) 0 0/22px 22px,linear-gradient(160deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 80%,#dbeafe) 100%);background-attachment:fixed;min-height:100vh}
+.top{background:#0c1a10;color:#b9f6ca;font-family:ui-monospace,Consolas,monospace;border-bottom:3px solid #4f9a3f}
+.top b::before{content:"▶ node ";color:#7fd36b}
+.top span{color:#8fd19e}
+.wrap{border:2px solid var(--line);border-top:6px solid var(--a);box-shadow:0 18px 40px -18px rgba(20,60,30,.35)}
+h1{font-family:ui-monospace,Consolas,monospace;letter-spacing:-.5px}
+h1::before{content:"> ";color:var(--a)}
+footer{font-family:ui-monospace,monospace}
+
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.8rem;overflow:auto;white-space:pre;line-height:1.5}
+.sec{margin:22px 0 10px;color:var(--p);font-size:1.15rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{background:transparent;color:var(--p);border:2px solid var(--line);margin:0;padding:5px 12px;font-size:.82rem;font-family:ui-monospace,monospace}
+.tabs button.on{background:var(--p);border-color:var(--p);color:#fff}
+.steps-list{list-style:none;counter-reset:s}
+.steps-list li{counter-increment:s;justify-content:flex-start;gap:10px}
+.steps-list li::before{content:counter(s);font-weight:800;color:#fff;background:var(--p);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex:none;font-size:.8rem}
+
+.pick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border:2px dashed var(--a);border-radius:14px;padding:14px}
+.pick label{margin:0;cursor:pointer;background:var(--a);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700}
+.pick label.alt{background:transparent;color:var(--p);border:2px solid var(--a)}
+.pick input{display:none}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--p);font-size:.78rem;text-transform:uppercase}
+td.size{text-align:right;font-family:ui-monospace,monospace;white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:var(--a);min-width:2px}
+tfoot td{font-weight:800}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_2</span></div>
+<div class="wrap">
+<h1>E3 · Listing Files and Their Sizes</h1>
+<p class="lead">My script <code>list-files.js</code> uses <code>fs.readdirSync</code> to read a folder, <code>fs.statSync</code> to get each size, skips folders and prints a total. In the browser you can do the same with a folder you choose (nothing is uploaded, it all stays on your computer).</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const FILES = {"list-files.js": "// list-files.js — lists the files in a folder with their sizes and a total (folders are skipped).\n//   node list-files.js            (current folder)\n//   node list-files.js ../node-lab\nconst fs = require(\"fs\");\nconst path = require(\"path\");\n\nfunction formatBytes(bytes) {\n  if (bytes < 1024) return bytes + \" B\";\n  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + \" KB\";\n  return (bytes / 1024 / 1024).toFixed(1) + \" MB\";\n}\n\nconst folder = path.resolve(process.argv[2] || process.cwd());\nconst files = [];\nlet skipped = 0;\n\nfor (const name of fs.readdirSync(folder)) {\n  const info = fs.statSync(path.join(folder, name));\n  if (info.isDirectory()) { skipped++; continue; }   // skip folders\n  files.push({ name, size: info.size });\n}\n\nfiles.sort((a, b) => b.size - a.size);               // biggest first\nconst total = files.reduce((sum, f) => sum + f.size, 0);\nconst width = Math.max(4, ...files.map(f => f.name.length));\n\nconsole.log(\"Folder: \" + folder + \"\\n\");\nconsole.log(\"File\".padEnd(width) + \"      Size\");\nconsole.log(\"-\".repeat(width + 10));\nfiles.forEach(f => console.log(f.name.padEnd(width) + formatBytes(f.size).padStart(10)));\nconsole.log(\"-\".repeat(width + 10));\nconsole.log((files.length + \" files\").padEnd(width) + formatBytes(total).padStart(10));\nif (skipped) console.log(\"(\" + skipped + \" folder\" + (skipped > 1 ? \"s\" : \"\") + \" skipped)\");\n"};
+const REAL_RUN = "Folder: week14_2/node-lab\n\nFile                   Size\n---------------------------\nsample-output.txt    2.3 KB\nroutes.js            2.0 KB\nREADME.md            1.8 KB\nserver.js            1.4 KB\ndata.json             508 B\npackage.json          417 B\n.gitignore            136 B\n.env.example          102 B\n---------------------------\n8 files              8.7 KB\n";
+
+function CodeViewer({ files }) {
+  const names = Object.keys(files);
+  const [open, setOpen] = useState(names[0]);
+  return (
+    <div>
+      <div className="tabs" role="tablist">
+        {names.map(n => <button key={n} type="button" role="tab" aria-selected={n === open} className={n === open ? "on" : ""} onClick={() => setOpen(n)}>{n}</button>)}
+      </div>
+      <pre>{files[open]}</pre>
+    </div>
+  );
+}
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / 1024 / 1024).toFixed(1) + " MB";
+}
+
+function App() {
+  const [listing, setListing] = useState(null);
+
+  function fromFolder(e) {
+    const all = Array.from(e.target.files);
+    if (all.length === 0) return;
+    const folder = all[0].webkitRelativePath.split("/")[0];
+    const direct = all.filter(f => f.webkitRelativePath.split("/").length === 2);   // files right inside the folder
+    const subfolders = new Set(all.filter(f => f.webkitRelativePath.split("/").length > 2).map(f => f.webkitRelativePath.split("/")[1]));
+    show(folder, direct, subfolders.size);
+  }
+
+  function fromFiles(e) {
+    show("(files you picked)", Array.from(e.target.files), 0);
+  }
+
+  function show(folder, files, skipped) {
+    const rows = files.map(f => ({ name: f.name, size: f.size })).sort((a, b) => b.size - a.size);
+    setListing({ folder, rows, skipped, total: rows.reduce((s, r) => s + r.size, 0) });
+  }
+
+  const biggest = listing && listing.rows.length ? listing.rows[0].size : 1;
+
+  return (
+    <>
+      <div className="pick">
+        <label>📁 Choose a folder<input type="file" webkitdirectory="" directory="" multiple onChange={fromFolder} /></label>
+        <label className="alt">📄 or pick some files<input type="file" multiple onChange={fromFiles} /></label>
+        <small>Only names and sizes are read, in your browser.</small>
+      </div>
+
+      {listing && (
+        <table aria-live="polite">
+          <caption style={{ textAlign: "left", fontWeight: 700, color: "var(--p)" }}>Folder: {listing.folder}</caption>
+          <thead><tr><th>File</th><th></th><th style={{ textAlign: "right" }}>Size</th></tr></thead>
+          <tbody>
+            {listing.rows.map((r, i) => (
+              <tr key={r.name + i}><td>{r.name}</td><td style={{ width: "40%" }}><div className="bar" style={{ width: (r.size / biggest) * 100 + "%" }}></div></td><td className="size">{formatBytes(r.size)}</td></tr>
+            ))}
+          </tbody>
+          <tfoot><tr><td>{listing.rows.length} files</td><td>{listing.skipped ? "(" + listing.skipped + " folder" + (listing.skipped > 1 ? "s" : "") + " skipped)" : ""}</td><td className="size">{formatBytes(listing.total)}</td></tr></tfoot>
+        </table>
+      )}
+
+      <h2 className="sec">The real Node.js run (<code>node list-files.js ../node-lab</code>)</h2>
+      <pre>{REAL_RUN}</pre>
+      <h2 className="sec">Code</h2>
+      <CodeViewer files={FILES} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

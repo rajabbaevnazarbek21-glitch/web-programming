@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14_2 · Personal Page | Personal Page · Node.js Behind My Contact Form | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:1000px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+:root{--bg:#f2f8ef;--card:#ffffff;--text:#16241a;--muted:#5b6f60;--p:#2f6f3e;--a:#4f9a3f;--soft:#e4f3de;--line:#c5e3ba}
+@media(prefers-color-scheme:dark){:root{--bg:#07110a;--card:#0d1a11;--text:#d9f2dc;--muted:#8fb596;--p:#7fd36b;--a:#3f8f35;--soft:#12301a;--line:#24502d}}
+body{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--p) 22%,transparent) 1px,transparent 0) 0 0/22px 22px,linear-gradient(160deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 80%,#dbeafe) 100%);background-attachment:fixed;min-height:100vh}
+.top{background:#0c1a10;color:#b9f6ca;font-family:ui-monospace,Consolas,monospace;border-bottom:3px solid #4f9a3f}
+.top b::before{content:"▶ node ";color:#7fd36b}
+.top span{color:#8fd19e}
+.wrap{border:2px solid var(--line);border-top:6px solid var(--a);box-shadow:0 18px 40px -18px rgba(20,60,30,.35)}
+h1{font-family:ui-monospace,Consolas,monospace;letter-spacing:-.5px}
+h1::before{content:"> ";color:var(--a)}
+footer{font-family:ui-monospace,monospace}
+
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.8rem;overflow:auto;white-space:pre;line-height:1.5}
+.sec{margin:22px 0 10px;color:var(--p);font-size:1.15rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{background:transparent;color:var(--p);border:2px solid var(--line);margin:0;padding:5px 12px;font-size:.82rem;font-family:ui-monospace,monospace}
+.tabs button.on{background:var(--p);border-color:var(--p);color:#fff}
+.steps-list{list-style:none;counter-reset:s}
+.steps-list li{counter-increment:s;justify-content:flex-start;gap:10px}
+.steps-list li::before{content:counter(s);font-weight:800;color:#fff;background:var(--p);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex:none;font-size:.8rem}
+
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.box{flex:1 1 150px;border:2px solid var(--a);border-radius:14px;padding:12px;background:var(--card)}
+.box b{display:block;color:var(--p)}
+.box small{color:var(--muted)}
+.arrow{align-self:center;font-size:1.4rem;color:var(--p);font-weight:800}
+@media(max-width:720px){.arrow{transform:rotate(90deg);width:100%;text-align:center}}
+.status{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.status div{border-radius:14px;padding:12px;background:var(--soft)}
+.status div.wait{background:#fef3c7;color:#78350f}
+.links a{display:inline-block;margin:4px 8px 4px 0;font-weight:700;color:var(--p)}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_2 · Personal Page</span></div>
+<div class="wrap">
+<h1>Personal Page · Node.js Behind My Contact Form</h1>
+<p class="lead">My React portfolio's Contact form can now send each message to my own Node.js server (built with the <code>http</code> module). The server checks the message again, saves it with <code>fs</code> and logs it. The site stays on GitHub Pages, while the server runs on Render, because GitHub Pages cannot run Node.js.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const FILES = {"server.js": "// server.js — the contact server for my portfolio (Node's http module, no Express)\n//   POST /api/contact   { name, email, reason, message }  -> checks it, saves it to messages.json, logs it\n//   GET  /              health check, so you can see the server is awake\n// Rajabbaev Nazarbek · 202637334\n\nrequire(\"dotenv\").config();\n\nconst http = require(\"http\");\nconst fs = require(\"fs\");\nconst path = require(\"path\");\n\nconst PORT = Number(process.env.PORT) || 3001;                  // Render sets PORT by itself\nconst ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || \"https://rajabbaevnazarbek21-glitch.github.io\";\nconst MESSAGES_FILE = path.join(__dirname, \"messages.json\");\nconst MAX_BODY_BYTES = 10_000;\nconst EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;\n\nfunction send(res, status, body) {\n  res.writeHead(status, {\n    \"Content-Type\": \"application/json; charset=utf-8\",\n    \"Access-Control-Allow-Origin\": ALLOWED_ORIGIN,   // only my GitHub Pages site may call this from a browser\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\",\n    \"Vary\": \"Origin\",\n  });\n  res.end(status === 204 ? undefined : JSON.stringify(body));\n}\n\n// the same rules as the form, checked again on the server (never trust the browser alone)\nfunction checkMessage(m) {\n  const errors = {};\n  if (!m || typeof m !== \"object\") return { form: \"Send a JSON object.\" };\n  if (typeof m.name !== \"string\" || m.name.trim().length < 2 || m.name.length > 80) errors.name = \"Name must be 2–80 characters.\";\n  if (typeof m.email !== \"string\" || !EMAIL.test(m.email.trim()) || m.email.length > 120) errors.email = \"Email is not valid.\";\n  if (typeof m.message !== \"string\" || m.message.trim().length < 10 || m.message.length > 2000) errors.message = \"Message must be 10–2000 characters.\";\n  if (m.reason !== undefined && (typeof m.reason !== \"string\" || m.reason.length > 60)) errors.reason = \"Reason is too long.\";\n  return errors;\n}\n\nfunction readMessages() {\n  try {\n    return JSON.parse(fs.readFileSync(MESSAGES_FILE, \"utf8\"));\n  } catch (err) {\n    return []; // no file yet (or unreadable): start a new list\n  }\n}\n\nfunction saveMessage(entry) {\n  const all = readMessages();\n  all.push(entry);\n  fs.writeFileSync(MESSAGES_FILE, JSON.stringify(all, null, 2));\n  return all.length;\n}\n\nfunction handleContact(req, res) {\n  let raw = \"\";\n  let tooBig = false;\n  req.on(\"data\", chunk => {\n    if (tooBig) return;\n    raw += chunk;\n    if (Buffer.byteLength(raw) > MAX_BODY_BYTES) {\n      tooBig = true;\n      send(res, 413, { error: \"Message is too large.\" });\n    }\n  });\n  req.on(\"end\", () => {\n    if (tooBig) return;\n    let message;\n    try {\n      message = JSON.parse(raw);\n    } catch (err) {\n      return send(res, 400, { error: \"The body must be JSON.\" });\n    }\n    const errors = checkMessage(message);\n    if (Object.keys(errors).length > 0) return send(res, 422, { error: \"Please fix the marked fields.\", fields: errors });\n\n    const entry = {\n      id: Date.now(),\n      name: message.name.trim(),\n      email: message.email.trim(),\n      reason: (message.reason || \"\").trim(),\n      message: message.message.trim(),\n      receivedAt: new Date().toISOString(),\n    };\n    const count = saveMessage(entry);\n    console.log(`📩 ${entry.receivedAt}  new message from ${entry.name} (${entry.reason || \"no reason\"}), ${count} saved in total`);\n    send(res, 201, { ok: true, id: entry.id });\n  });\n}\n\nconst server = http.createServer((req, res) => {\n  const { pathname } = new URL(req.url, \"http://localhost\");\n\n  if (req.method === \"OPTIONS\") return send(res, 204);                       // CORS pre-check from the browser\n  if (req.method === \"GET\" && pathname === \"/\") return send(res, 200, { status: \"ok\", service: \"Nazarbek's contact server\" });\n  if (req.method === \"POST\" && pathname === \"/api/contact\") return handleContact(req, res);\n  send(res, 404, { error: \"Not found\" });\n});\n\nif (require.main === module) {\n  server.listen(PORT, () => console.log(`Contact server listening on port ${PORT} (allowing ${ALLOWED_ORIGIN})`));\n}\n\nmodule.exports = { server, checkMessage };\n", "package.json": "{\n  \"name\": \"nazarbek-portfolio-contact-server\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Contact form server for my React portfolio: Node http module, saves messages with fs\",\n  \"main\": \"server.js\",\n  \"scripts\": {\n    \"start\": \"node server.js\"\n  },\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"author\": \"Rajabbaev Nazarbek\",\n  \"license\": \"ISC\",\n  \"dependencies\": {\n    \"dotenv\": \"^16.4.7\"\n  }\n}\n", ".env.example": "# Copy to \".env\" for running on your own computer. On Render, set these in Environment instead.\nPORT=3001\n# The website that is allowed to send messages (my GitHub Pages address, no path)\nALLOWED_ORIGIN=https://rajabbaevnazarbek21-glitch.github.io\n", ".gitignore": "node_modules/\n.env\n# saved messages contain visitors' emails: keep them out of Git\nmessages.json\n", "config.js (portfolio)": "// config.js — settings you can change without rebuilding the site.\n// After the contact server (week14_2/portfolio-server) is running on Render, put its address here, e.g.\n//   const CONTACT_API_URL = \"https://nazarbek-contact.onrender.com/api/contact\";\n// While it is empty, the Contact form only logs messages to the browser console.\nconst CONTACT_API_URL = \"\";\n"};
+const TEST_RUN = "$ npm start\nContact server listening on port 3124 (allowing https://rajabbaevnazarbek21-glitch.github.io)\n\n$ curl http://localhost:3124/\n{\"status\":\"ok\",\"service\":\"Nazarbek's contact server\"}\n\n$ curl -X POST http://localhost:3124/api/contact -H \"Content-Type: application/json\" \\\n    -d '{\"name\":\"Test Visitor\",\"email\":\"visitor@example.com\",\"reason\":\"Project feedback\",\"message\":\"Hello! Nice portfolio.\"}'\n{\"ok\":true,\"id\":1796710606604}                                   ← 201 Created\n\nserver console:\n📩 2026-12-08T06:16:46.604Z  new message from Test Visitor (Project feedback), 1 saved in total\n\n$ curl -X POST .../api/contact -d '{\"name\":\"A\",\"email\":\"nope\",\"message\":\"short\"}'\n{\"error\":\"Please fix the marked fields.\",\"fields\":{\"name\":\"Name must be 2–80 characters.\",\n \"email\":\"Email is not valid.\",\"message\":\"Message must be 10–2000 characters.\"}}   ← 422\n\n$ curl -X POST .../api/contact -d 'hello'            → 400 {\"error\":\"The body must be JSON.\"}\n$ (20 000 characters)                                → 413 {\"error\":\"Message is too large.\"}\n$ curl -X OPTIONS .../api/contact                    → 204, Access-Control-Allow-Origin: https://rajabbaevnazarbek21-glitch.github.io\n$ curl .../nope                                      → 404 {\"error\":\"Not found\"}";
+
+function CodeViewer({ files }) {
+  const names = Object.keys(files);
+  const [open, setOpen] = useState(names[0]);
+  return (
+    <div>
+      <div className="tabs" role="tablist">
+        {names.map(n => <button key={n} type="button" role="tab" aria-selected={n === open} className={n === open ? "on" : ""} onClick={() => setOpen(n)}>{n}</button>)}
+      </div>
+      <pre>{files[open]}</pre>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <h2 className="sec">How a message travels</h2>
+      <div className="flow" aria-label="Message flow">
+        <div className="box"><b>1 · Contact form</b><small>React page on GitHub Pages checks the fields</small></div>
+        <span className="arrow" aria-hidden="true">→</span>
+        <div className="box"><b>2 · fetch POST</b><small><code>/api/contact</code> with JSON: name, email, reason, message</small></div>
+        <span className="arrow" aria-hidden="true">→</span>
+        <div className="box"><b>3 · Node.js server</b><small><code>http.createServer</code> on Render checks every field again</small></div>
+        <span className="arrow" aria-hidden="true">→</span>
+        <div className="box"><b>4 · Save + log</b><small><code>fs.writeFileSync</code> to messages.json, <code>console.log</code> 📩</small></div>
+        <span className="arrow" aria-hidden="true">→</span>
+        <div className="box"><b>5 · 201 Created</b><small>the form shows "Thanks!"; a 422 shows the server's field errors</small></div>
+      </div>
+
+      <h2 className="sec">Status</h2>
+      <div className="status">
+        <div>✔ <b>Server code</b><br />written and tested on my computer (log below)</div>
+        <div>✔ <b>Contact form</b><br />sends to the server as soon as <code>config.js</code> has its address</div>
+        <div className="wait">⏳ <b>Hosting on Render</b><br />next step: deploy it with the 7 steps below, then paste the address into <code>config.js</code></div>
+      </div>
+      <p className="links" style={{ marginTop: 10 }}>
+        <a href="../week14_1/github-portfolio/index.html#/contact" target="_blank" rel="noopener">Open my Contact page ↗</a>
+        <a href="https://github.com/rajabbaevnazarbek21-glitch/web-programming/tree/main/week14_2/portfolio-server" target="_blank" rel="noopener">Server code on GitHub ↗</a>
+      </p>
+
+      <h2 className="sec">Tested on my computer</h2>
+      <pre>{TEST_RUN}</pre>
+
+      <h2 className="sec">Put the server online (Render, free)</h2>
+      <ol className="steps-list">
+        <li><span>Sign in at render.com with GitHub → <b>New → Web Service</b> → repository <code>web-programming</code>.</span></li>
+        <li><span><b>Root Directory</b> <code>week14_2/portfolio-server</code>, <b>Build</b> <code>npm install</code>, <b>Start</b> <code>npm start</code>, <b>Free</b> instance.</span></li>
+        <li><span>Environment variable <code>ALLOWED_ORIGIN</code> = <code>https://rajabbaevnazarbek21-glitch.github.io</code> (Render sets PORT itself).</span></li>
+        <li><span>Create the service and wait until it says <b>Live</b>; copy its address.</span></li>
+        <li><span>On GitHub edit <code>week14_1/github-portfolio/config.js</code>: <code>const CONTACT_API_URL = "https://…onrender.com/api/contact";</code></span></li>
+        <li><span>Send a message from the Contact page and look for the 📩 line in Render's <b>Logs</b>.</span></li>
+        <li><span>Note: a free server sleeps when unused (first message can take ~30–60 s) and its disk resets on restart.</span></li>
+      </ol>
+
+      <h2 className="sec">Code</h2>
+      <CodeViewer files={FILES} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

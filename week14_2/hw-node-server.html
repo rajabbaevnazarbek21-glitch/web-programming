@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14_2 · Homework | Homework · My First Node.js Server | Rajabbaev Nazarbek</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="node-lab/routes.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:1000px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}select:focus{outline:none;border-color:var(--p)}.field-error{color:#dc2626;font-size:.85rem;font-weight:600}
+:root{--bg:#f2f8ef;--card:#ffffff;--text:#16241a;--muted:#5b6f60;--p:#2f6f3e;--a:#4f9a3f;--soft:#e4f3de;--line:#c5e3ba}
+@media(prefers-color-scheme:dark){:root{--bg:#07110a;--card:#0d1a11;--text:#d9f2dc;--muted:#8fb596;--p:#7fd36b;--a:#3f8f35;--soft:#12301a;--line:#24502d}}
+body{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--p) 22%,transparent) 1px,transparent 0) 0 0/22px 22px,linear-gradient(160deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 80%,#dbeafe) 100%);background-attachment:fixed;min-height:100vh}
+.top{background:#0c1a10;color:#b9f6ca;font-family:ui-monospace,Consolas,monospace;border-bottom:3px solid #4f9a3f}
+.top b::before{content:"▶ node ";color:#7fd36b}
+.top span{color:#8fd19e}
+.wrap{border:2px solid var(--line);border-top:6px solid var(--a);box-shadow:0 18px 40px -18px rgba(20,60,30,.35)}
+h1{font-family:ui-monospace,Consolas,monospace;letter-spacing:-.5px}
+h1::before{content:"> ";color:var(--a)}
+footer{font-family:ui-monospace,monospace}
+
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.8rem;overflow:auto;white-space:pre;line-height:1.5}
+.sec{margin:22px 0 10px;color:var(--p);font-size:1.15rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{background:transparent;color:var(--p);border:2px solid var(--line);margin:0;padding:5px 12px;font-size:.82rem;font-family:ui-monospace,monospace}
+.tabs button.on{background:var(--p);border-color:var(--p);color:#fff}
+.steps-list{list-style:none;counter-reset:s}
+.steps-list li{counter-increment:s;justify-content:flex-start;gap:10px}
+.steps-list li::before{content:counter(s);font-weight:800;color:#fff;background:var(--p);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex:none;font-size:.8rem}
+
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.route{border:2px solid var(--line);border-radius:14px;padding:12px}
+.route b{font-family:ui-monospace,monospace;color:var(--p)}
+.route .code{float:right;font-size:.75rem;font-weight:800;border-radius:999px;padding:1px 8px;background:#dcfce7;color:#166534}
+.route .code.e{background:#fee2e2;color:#991b1b}
+.play{border:2px solid var(--a);border-radius:16px;padding:14px}
+.req{display:flex;gap:8px;flex-wrap:wrap}
+.req select{width:auto}
+.req input{flex:1 1 200px;font-family:ui-monospace,monospace}
+.req button{margin:0}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.presets button{background:var(--soft);color:var(--p);margin:0;padding:3px 10px;font-size:.78rem;font-family:ui-monospace,monospace}
+.out{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:720px){.out{grid-template-columns:1fr}}
+.status{font-family:ui-monospace,monospace;font-weight:800}
+.status.ok{color:#15803d}.status.bad{color:#dc2626}
+.console{background:#052e2b;color:#99f6e4}
+
+</style>
+</head>
+<body>
+<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_2 · Homework</span></div>
+<div class="wrap">
+<h1>Homework · My First Node.js Server</h1>
+<p class="lead">A small server made with Node's built-in <code>http</code> module, <code>dotenv</code> for the port and <code>fs</code> for reading <code>data.json</code>. GitHub Pages cannot run Node.js, so the playground below runs the <b>same</b> <code>routes.js</code> file in your browser. The real run from my terminal is underneath.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const FILES = {"server.js": "// server.js — a small web server made with Node's built-in http module (no Express)\n// Start it with: npm start\n// Rajabbaev Nazarbek · 202637334\n\nrequire(\"dotenv\").config(); // copies the values from .env (like PORT) into process.env\n\nconst http = require(\"http\");\nconst fs = require(\"fs\");\nconst path = require(\"path\");\nconst { route } = require(\"./routes\");\n\nconst PORT = Number(process.env.PORT) || 3000; // 3000 when .env has no PORT\nconst DATA_FILE = path.join(__dirname, \"data.json\");\n\n// bonus: GET /data reads this file with fs every time, so edits show up without a restart\nfunction readData() {\n  return JSON.parse(fs.readFileSync(DATA_FILE, \"utf8\"));\n}\n\nconst server = http.createServer((req, res) => {\n  const { pathname } = new URL(req.url, \"http://localhost\"); // ignores ?query=...\n  const { status, body } = route(req.method, pathname, { now: () => new Date(), readData });\n\n  res.writeHead(status, { \"Content-Type\": \"application/json; charset=utf-8\" });\n  res.end(JSON.stringify(body, null, 2));\n\n  console.log(`${new Date().toLocaleTimeString(\"en-GB\")}  ${req.method} ${req.url} -> ${status}`);\n});\n\n// start listening only when run with \"node server.js\" (not when another file requires it)\nif (require.main === module) {\n  server.listen(PORT, () => {\n    console.log(`Server running at http://localhost:${PORT}`);\n    console.log(\"Try: /   /time   /data   (anything else gives 404)\");\n  });\n}\n\nmodule.exports = server;\n", "routes.js": "// routes.js — the server's routing rules as one plain function.\n// server.js (Node) and the \"try it\" page (browser) both load this file, so they answer the same way.\n// Rajabbaev Nazarbek · 202637334\n\n(function (root, factory) {\n  const api = factory();\n  if (typeof module === \"object\" && module.exports) module.exports = api; // Node: require(\"./routes\")\n  else root.NodeLabRoutes = api;                                          // browser: window.NodeLabRoutes\n})(typeof self !== \"undefined\" ? self : this, function () {\n  const ROUTES = [\n    { method: \"GET\", path: \"/\", about: \"welcome message\" },\n    { method: \"GET\", path: \"/time\", about: \"current time in Seoul and Tashkent\" },\n    { method: \"GET\", path: \"/data\", about: \"contents of data.json (bonus)\" },\n  ];\n\n  function timeIn(zone, date) {\n    return date.toLocaleString(\"en-GB\", { timeZone: zone, dateStyle: \"medium\", timeStyle: \"medium\" });\n  }\n\n  // route(method, pathname, deps) -> { status, body }\n  // deps.now() gives the current Date, deps.readData() returns the parsed data.json\n  function route(method, pathname, deps) {\n    const path = pathname.length > 1 ? pathname.replace(/\\/+$/, \"\") : pathname; // \"/time/\" = \"/time\"\n\n    if (method !== \"GET\") {\n      return { status: 405, body: { error: \"Method not allowed\", allowed: \"GET\" } };\n    }\n    if (path === \"/\") {\n      return {\n        status: 200,\n        body: { message: \"Welcome to Nazarbek's Node.js server 👋\", routes: ROUTES.map(r => r.method + \" \" + r.path) },\n      };\n    }\n    if (path === \"/time\") {\n      const now = deps.now();\n      return { status: 200, body: { iso: now.toISOString(), seoul: timeIn(\"Asia/Seoul\", now), tashkent: timeIn(\"Asia/Tashkent\", now) } };\n    }\n    if (path === \"/data\") {\n      try {\n        return { status: 200, body: deps.readData() };\n      } catch (err) {\n        return { status: 500, body: { error: \"Could not read data.json\", detail: err.message } };\n      }\n    }\n    return { status: 404, body: { error: \"Not found\", path: pathname, tryThese: ROUTES.map(r => r.path) } };\n  }\n\n  return { ROUTES, route };\n});\n", "package.json": "{\n  \"name\": \"nazarbek-node-lab\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Week 14_2 homework: a simple Node.js server with the http module, dotenv and fs\",\n  \"main\": \"server.js\",\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"dev\": \"node --watch server.js\"\n  },\n  \"keywords\": [\"node\", \"http\", \"dotenv\", \"fs\"],\n  \"author\": \"Rajabbaev Nazarbek\",\n  \"license\": \"ISC\",\n  \"dependencies\": {\n    \"dotenv\": \"^16.4.7\"\n  }\n}\n", ".env.example": "# Copy this file to \".env\" (that file is ignored by Git) and change the values if you like.\nPORT=3000\n", ".gitignore": "# installed packages: rebuilt with \"npm install\" from package.json + package-lock.json\nnode_modules/\n\n# local settings and secrets\n.env\n", "data.json": "{\n  \"student\": \"Rajabbaev Nazarbek\",\n  \"course\": \"K0126002 Web Programming\",\n  \"school\": \"Gachon University\",\n  \"finalProject\": {\n    \"name\": \"TravelTogether\",\n    \"team\": \"Team 23\",\n    \"myPart\": [\"first Budget page\", \"logo\"]\n  },\n  \"weeksDone\": [\n    { \"week\": \"12\", \"topic\": \"React state & useEffect\" },\n    { \"week\": \"13\", \"topic\": \"React forms & React Router\" },\n    { \"week\": \"14_1\", \"topic\": \"Fetching data & the GitHub API\" },\n    { \"week\": \"14_2\", \"topic\": \"Node.js: http, fs, modules, npm\" }\n  ]\n}\n"};
+const REAL_RUN = "# Real run of this server (PORT=3123 set in .env), 2026-12-08\n\n$ curl -i http://localhost:3123/\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n{\n  \"message\": \"Welcome to Nazarbek's Node.js server 👋\",\n  \"routes\": [\n    \"GET /\",\n    \"GET /time\",\n    \"GET /data\"\n  ]\n}\n\n$ curl -i http://localhost:3123/time\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n{\n  \"iso\": \"2026-12-08T06:16:00.366Z\",\n  \"seoul\": \"8 Dec 2026, 15:16:00\",\n  \"tashkent\": \"8 Dec 2026, 11:16:00\"\n}\n\n$ curl -i http://localhost:3123/data\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n{\n  \"student\": \"Rajabbaev Nazarbek\",\n  \"course\": \"K0126002 Web Programming\",\n  \"school\": \"Gachon University\",\n  \"finalProject\": {\n    \"name\": \"TravelTogether\",\n    \"team\": \"Team 23\",\n    \"myPart\": [\n      \"first Budget page\",\n      \"logo\"\n    ]\n  },\n  \"weeksDone\": [\n    {\n      \"week\": \"12\",\n      \"topic\": \"React state & useEffect\"\n    },\n    {\n      \"week\": \"13\",\n      \"topic\": \"React forms & React Router\"\n    },\n    {\n      \"week\": \"14_1\",\n      \"topic\": \"Fetching data & the GitHub API\"\n    },\n    {\n      \"week\": \"14_2\",\n      \"topic\": \"Node.js: http, fs, modules, npm\"\n    }\n  ]\n}\n\n$ curl -i http://localhost:3123/hello-world\nHTTP/1.1 404 Not Found\nContent-Type: application/json; charset=utf-8\n\n{\n  \"error\": \"Not found\",\n  \"path\": \"/hello-world\",\n  \"tryThese\": [\n    \"/\",\n    \"/time\",\n    \"/data\"\n  ]\n}\n\n$ curl -i http://localhost:3123/time/\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n{\n  \"iso\": \"2026-12-08T06:16:00.388Z\",\n  \"seoul\": \"8 Dec 2026, 15:16:00\",\n  \"tashkent\": \"8 Dec 2026, 11:16:00\"\n}\n\n$ curl -i http://localhost:3123/?ref=hub\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\n\n{\n  \"message\": \"Welcome to Nazarbek's Node.js server 👋\",\n  \"routes\": [\n    \"GET /\",\n    \"GET /time\",\n    \"GET /data\"\n  ]\n}\n\n$ curl -i -X POST http://localhost:3123/\nHTTP/1.1 405 Method Not Allowed\nContent-Type: application/json; charset=utf-8\n\n{\n  \"error\": \"Method not allowed\",\n  \"allowed\": \"GET\"\n}\n\n# Server console:\nServer running at http://localhost:3123\nTry: /   /time   /data   (anything else gives 404)\n15:16:00  GET / -> 200\n15:16:00  GET /time -> 200\n15:16:00  GET /data -> 200\n15:16:00  GET /hello-world -> 404\n15:16:00  GET /time/ -> 200\n15:16:00  GET /?ref=hub -> 200\n15:16:00  POST / -> 405\n";
+
+function CodeViewer({ files }) {
+  const names = Object.keys(files);
+  const [open, setOpen] = useState(names[0]);
+  return (
+    <div>
+      <div className="tabs" role="tablist">
+        {names.map(n => <button key={n} type="button" role="tab" aria-selected={n === open} className={n === open ? "on" : ""} onClick={() => setOpen(n)}>{n}</button>)}
+      </div>
+      <pre>{files[open]}</pre>
+    </div>
+  );
+}
+
+const { route, ROUTES } = window.NodeLabRoutes;   // the same file the real server uses
+const DATA = JSON.parse(FILES["data.json"]);
+const REASON = { 200: "OK", 404: "Not Found", 405: "Method Not Allowed", 500: "Internal Server Error" };
+const PRESETS = [["GET", "/"], ["GET", "/time"], ["GET", "/data"], ["GET", "/hello"], ["GET", "/time/"], ["POST", "/"]];
+
+function Playground() {
+  const [method, setMethod] = useState("GET");
+  const [path, setPath] = useState("/");
+  const [reply, setReply] = useState(null);
+  const [log, setLog] = useState(["Server running at http://localhost:3000"]);
+
+  function send(m, p) {
+    const clean = p.startsWith("/") ? p : "/" + p;
+    const pathname = clean.split("?")[0];
+    const result = route(m, pathname, { now: () => new Date(), readData: () => DATA });
+    setReply({ method: m, path: clean, ...result });
+    setLog(prev => [...prev.slice(-5), new Date().toLocaleTimeString("en-GB") + "  " + m + " " + clean + " -> " + result.status]);
+  }
+
+  return (
+    <div className="play">
+      <form className="req" onSubmit={e => { e.preventDefault(); send(method, path); }}>
+        <select aria-label="Method" value={method} onChange={e => setMethod(e.target.value)}>
+          <option>GET</option><option>POST</option><option>DELETE</option>
+        </select>
+        <input aria-label="Path" value={path} onChange={e => setPath(e.target.value)} />
+        <button type="submit">Send request ➜</button>
+      </form>
+      <div className="presets">
+        {PRESETS.map(([m, p]) => (
+          <button key={m + p} type="button" onClick={() => { setMethod(m); setPath(p); send(m, p); }}>{m} {p}</button>
+        ))}
+      </div>
+      <div className="out">
+        <div aria-live="polite">
+          {reply ? (
+            <>
+              <p className={"status " + (reply.status < 400 ? "ok" : "bad")}>HTTP/1.1 {reply.status} {REASON[reply.status]}</p>
+              <pre>{"Content-Type: application/json; charset=utf-8\n\n" + JSON.stringify(reply.body, null, 2)}</pre>
+            </>
+          ) : <p>Pick a request above to see the answer.</p>}
+        </div>
+        <div>
+          <p><b>Server console</b></p>
+          <pre className="console">{log.join("\n")}</pre>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <h2 className="sec">Routes</h2>
+      <div className="routes">
+        {ROUTES.map(r => <div className="route" key={r.path}><span className="code">200</span><b>{r.method} {r.path}</b><p>{r.about}</p></div>)}
+        <div className="route"><span className="code e">404</span><b>any other path</b><p>"Not found" + the routes you can try</p></div>
+        <div className="route"><span className="code e">405</span><b>POST, DELETE …</b><p>only GET is allowed</p></div>
+      </div>
+
+      <h2 className="sec">Try it: request playground</h2>
+      <Playground />
+
+      <h2 className="sec">The real run on my computer</h2>
+      <p>Started with <code>npm start</code> (PORT=3123 from <code>.env</code>), then tested with <code>curl</code>:</p>
+      <pre>{REAL_RUN}</pre>
+
+      <h2 className="sec">How I built it</h2>
+      <ol className="steps-list">
+        <li><span><code>npm init -y</code> made <code>package.json</code>; <code>npm install dotenv</code> added the only package.</span></li>
+        <li><span><code>.env</code> holds <code>PORT=3000</code>; <code>require("dotenv").config()</code> puts it into <code>process.env.PORT</code> (3000 if missing).</span></li>
+        <li><span><code>http.createServer</code> gets every request; <code>new URL(req.url, …)</code> gives the clean path.</span></li>
+        <li><span><code>routes.js</code> decides the answer; <code>/data</code> reads <code>data.json</code> with <code>fs</code> on each request (bonus).</span></li>
+        <li><span><code>"start": "node server.js"</code> in package.json, so <code>npm start</code> runs it. <code>.gitignore</code> keeps <code>node_modules/</code> and <code>.env</code> out of Git.</span></li>
+      </ol>
+
+      <h2 className="sec">Code</h2>
+      <CodeViewer files={FILES} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

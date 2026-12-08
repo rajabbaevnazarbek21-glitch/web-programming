@@ -1,0 +1,9 @@
+=== fs.readFileSync ===
+1. before reading
+2. got 309 characters (the program waited for them)
+3. after reading
+
+=== fs.readFile ===
+1. before reading
+2. after readFile() (this line did not wait)
+3. callback: got 309 characters

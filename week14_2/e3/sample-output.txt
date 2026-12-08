@@ -1,0 +1,14 @@
+Folder: week14_2/node-lab
+
+File                   Size
+---------------------------
+sample-output.txt    2.3 KB
+routes.js            2.0 KB
+README.md            1.8 KB
+server.js            1.4 KB
+data.json             508 B
+package.json          417 B
+.gitignore            136 B
+.env.example          102 B
+---------------------------
+8 files              8.7 KB

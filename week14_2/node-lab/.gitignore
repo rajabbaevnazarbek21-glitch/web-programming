@@ -1,0 +1,5 @@
+# installed packages: rebuilt with "npm install" from package.json + package-lock.json
+node_modules/
+
+# local settings and secrets
+.env

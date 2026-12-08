@@ -1,0 +1,4 @@
+Week 14_2 notes (Rajabbaev Nazarbek)
+- readFileSync waits until the whole file is read. Nothing else can run meanwhile.
+- readFile starts reading and returns at once. Node calls my callback when the file is ready.
+- A server should use the async version, so one slow file does not freeze every other visitor.

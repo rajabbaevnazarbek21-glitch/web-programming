@@ -1,0 +1,16 @@
+{
+  "student": "Rajabbaev Nazarbek",
+  "course": "K0126002 Web Programming",
+  "school": "Gachon University",
+  "finalProject": {
+    "name": "TravelTogether",
+    "team": "Team 23",
+    "myPart": ["first Budget page", "logo"]
+  },
+  "weeksDone": [
+    { "week": "12", "topic": "React state & useEffect" },
+    { "week": "13", "topic": "React forms & React Router" },
+    { "week": "14_1", "topic": "Fetching data & the GitHub API" },
+    { "week": "14_2", "topic": "Node.js: http, fs, modules, npm" }
+  ]
+}
